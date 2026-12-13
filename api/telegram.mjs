@@ -7,8 +7,8 @@ const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
 const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","-gen-engineering-suite","gen-vpn"]);
-const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v3.json';
-const commands=[{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
+const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v4.json';
+const commands=[{command:'app',description:'Открыть приложение / Open app'},{command:'menu',description:'Главное меню / Main menu'},{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
 const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-projects.vercel.app/catalog/suite/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
 const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
@@ -54,7 +54,8 @@ function privateProjects(){
 }
 const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name.toLowerCase()==='filmotiv')));
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
-const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'}]];
+const appButton={text:'Приложение / App',web_app:{url:SITE+'/'}};
+const nav=[[appButton,{text:'Меню / Menu',callback_data:'menu'}],[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'}]];
 const images={menu:'menu',projects:'projects',suite:'suite',digest:'digest',status:'status',chat:'chat',event:'event',error:'status'};
 const sendText=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
 async function send(chat,text,keyboard,kind='menu'){
@@ -67,6 +68,10 @@ async function send(chat,text,keyboard,kind='menu'){
   }catch{ /* Send the text even when the image service is unavailable. */ }
   return sendText(chat,text,keyboard);
 }
+async function showAppKeyboard(chat,lang='ru'){
+  const en=String(lang).toLowerCase().startsWith('en');
+  return tg('sendMessage',{chat_id:chat,text:en?'Quick access: open the app inside Telegram or use Menu.':'Быстрый доступ: приложение откроется внутри Telegram, меню команд останется доступно.',reply_markup:{keyboard:[[{text:en?'App':'Приложение',web_app:{url:SITE+'/'}},{text:en?'Menu':'Меню'}]],resize_keyboard:true,is_persistent:true,one_time_keyboard:false,input_field_placeholder:en?'Choose an action or enter a command':'Выбери действие или введи команду'}});
+}
 async function page(chat,n=0,messageId=null){
   const owner=await read(OWNER);const isOwner=owner?.chat===chat;const rows=rowsFor(await repos(),isOwner?privateProjects():[]);const size=7,total=Math.max(1,Math.ceil(rows.length/size));n=Math.max(0,Math.min(n,total-1));
   const buttons=rows.slice(n*size,(n+1)*size).map(x=>{
@@ -74,7 +79,7 @@ async function page(chat,n=0,messageId=null){
     return [{text:x.name.slice(0,55)+' ↗',url:x.site||x.code}];
   });
   const pager=[];if(n>0)pager.push({text:'←',callback_data:'p:'+(n-1)});pager.push({text:(n+1)+' / '+total,callback_data:'noop'});if(n+1<total)pager.push({text:'→',callback_data:'p:'+(n+1)});
-  buttons.push(pager,[{text:'⌂ Меню / Menu',callback_data:'menu'}]);
+  buttons.push(pager,[appButton,{text:'⌂ Меню / Menu',callback_data:'menu'}]);
   const text='GEN Projects\n'+(isOwner?'Все проекты / All projects: ':'Публичные проекты / Public projects: ')+rows.length+'\nСтраница / Page '+(n+1)+' / '+total;
   if(messageId){try{return await tg('editMessageCaption',{chat_id:chat,message_id:messageId,caption:text,reply_markup:{inline_keyboard:buttons}})}catch{try{return await tg('editMessageText',{chat_id:chat,message_id:messageId,text,reply_markup:{inline_keyboard:buttons}})}catch{}}}
   return send(chat,text,buttons,'projects');
@@ -194,7 +199,9 @@ async function handleUpdate(u){
   const m=u.message;if(!m||m.chat?.type!=='private'||typeof m.text!=='string')return;
   const chat=m.chat.id;
   const [raw,arg]=m.text.trim().split(/\s+/,2),cmd=raw.split('@')[0].toLowerCase();
-  if(cmd==='/start'&&arg)return subscribe(chat,arg);
+  if(cmd==='/app')return showAppKeyboard(chat,m.from?.language_code);
+  if(cmd==='/menu'||['меню','menu'].includes(m.text.trim().toLowerCase()))return send(chat,'GENRepos — главное меню / Main menu',nav,'menu');
+  if(cmd==='/start'&&arg){const result=await subscribe(chat,arg);await showAppKeyboard(chat,m.from?.language_code).catch(()=>{});return result}
   if(cmd==='/subscribe')return subscribe(chat,arg);
   if(cmd==='/chat')return chatMenu(chat);
   if(cmd==='/linkchat'||cmd==='/unlinkchat'||cmd==='/profile'){
@@ -213,7 +220,7 @@ async function handleUpdate(u){
     if(cmd==='/stop'){await write(OWNER,{chat,enabled:false});return send(chat,'Уведомления отключены. / Notifications disabled.',nav)}
     return send(chat,owner.enabled?'Уведомления включены. / Notifications enabled.':'Уведомления отключены. / Notifications disabled.',nav);
   }
-  if(cmd==='/start'){const owner=await read(OWNER);if(owner?.chat===chat)await refreshProfile().catch(()=>{})}
+  if(cmd==='/start'){const owner=await read(OWNER);if(owner?.chat===chat)await refreshProfile().catch(()=>{});await showAppKeyboard(chat,m.from?.language_code).catch(()=>{})}
   return send(chat,'GENRepos • Центр проектов\n\nПриложения · GitHub · Vercel · релизы\nЕжедневная сводка и оперативные обновления\n\nProject catalogue and personal notifications.',nav,'menu');
 }
 export default async function handler(req,res){

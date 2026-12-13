@@ -64,3 +64,7 @@ WoW 3.3.5: единая карточка ведёт на v2; прежний яр
 ## GENRepos — связь с ChatGPT / Chat link
 
 [Telegram @Gen_repos_bot](https://t.me/Gen_repos_bot). /chat opens a private conversation URL, linked by the owner using /linkchat. No conversation is made public. Telegram cannot write directly into an existing ChatGPT conversation. /profile refreshes the bot's localized name, descriptions, commands and avatar. Project events are queued for the digest and delivered immediately to the activated owner when possible.
+
+### Telegram Mini App / Приложение в Telegram
+
+`/app` adds a persistent two-button keyboard (App and Menu), while `/start` also shows an inline Mini App launch button. The native Telegram command menu remains enabled. The Mini App opens the existing public portal, not a separate private service. / Команда `/app` добавляет постоянные кнопки «Приложение» и «Меню»; приложение открывает публичный каталог внутри Telegram.
