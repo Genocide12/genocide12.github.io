@@ -1,4 +1,5 @@
-import { get, put } from '@vercel/blob';
+import { get, put, list, del } from '@vercel/blob';
+import { identity } from './_lib/github-oidc.mjs';
 import { timingSafeEqual } from 'node:crypto';
 
 const SITE='https://gen-projects.vercel.app';
@@ -99,11 +100,26 @@ async function subscribe(chat,code){
   }else await write(OWNER,{chat,enabled:true});
   await send(chat,'Уведомления подключены. Новые репозитории и изменения будут проверяться ежедневно. / Notifications enabled; repositories and changes are checked daily.',nav);
 }
+const EVENTS='telegram/events/';
+async function acceptEvent(req,body){
+  const who=await identity(req.headers.authorization);if(!who)return {status:403,error:'event_unauthorized'};
+  const raw=typeof body.message==='string'?body.message:'';
+  const event={repo:who.repo,sha:who.sha,run:who.run,message:raw.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,240),received:new Date().toISOString()};
+  const path=EVENTS+who.repo.split('/')[1].toLowerCase()+'-'+who.run+'.json';
+  try{await write(path,event,false)}catch(e){if(!await read(path))throw e}
+  return {status:200,ok:true,queued:true};
+}
+async function pendingEvents(){
+  const result=await list({prefix:EVENTS,limit:100});
+  const entries=[];
+  for(let i=0;i<result.blobs.length;i+=10){const group=result.blobs.slice(i,i+10);const items=await Promise.all(group.map(async b=>({path:b.pathname,event:await read(b.pathname)})));entries.push(...items.filter(x=>x.event))}
+  return entries;
+}
 async function digest(manualChat=null){
   const owner=await read(OWNER);
   if(!owner||!owner.enabled){if(manualChat)await send(manualChat,'Подписка не активна. / Subscription is inactive.',nav);return {active:false}}
   if(manualChat&&manualChat!==owner.chat){await send(manualChat,'Уведомления доступны владельцу. / Owner-only notifications.',nav);return {active:false}}
-  const current=snapshot(await repos()),previous=await read(SNAPSHOT);
+  const current=snapshot(await repos()),previous=await read(SNAPSHOT),events=await pendingEvents();
   if(!previous){await write(SNAPSHOT,current);await send(owner.chat,'GENRepos — первоначальный список сохранён. Отслеживается '+Object.keys(current).length+' проектов.',nav,'digest');return {active:true,changes:0}}
   const added=[],changed=[];
   for(const [id,p] of Object.entries(current)){const old=previous[id];if(!old)added.push(p);else if(old.pushed!==p.pushed||old.name!==p.name||old.site!==p.site)changed.push(p)}
@@ -119,7 +135,8 @@ async function digest(manualChat=null){
     }
     lines.push('');
   }
-  if(!total)lines.push('Изменений репозиториев за период нет.');
+  if(!total)lines.push('Изменений по снимку репозиториев за период нет.');
+  if(events.length){lines.push('','Технические события GitHub: '+events.length);for(const {event:e} of events){const name=e.repo.split('/')[1];lines.push('• '+name+' — '+(e.message||'Обновление')+'\nКоммит: https://github.com/'+e.repo+'/commit/'+e.sha+'\nПроверка: https://github.com/'+e.repo+'/actions/runs/'+e.run+(fixed[name.toLowerCase()]?'\nСайт: '+fixed[name.toLowerCase()]:'') );}}
   lines.push('','Статус приложений: '+SITE+'/catalog/status/','Каталог: '+SITE+'/catalog/','История чатов ChatGPT не подключена к этому серверу.');
   // Split on entry boundaries, not in the middle of URLs.
   const chunks=[];let chunk='';
@@ -127,7 +144,8 @@ async function digest(manualChat=null){
   if(chunk)chunks.push(chunk);
   for(let i=0;i<chunks.length;i++)await (i===0?send(owner.chat,chunks[i],nav,'digest'):sendText(owner.chat,chunks[i],i===chunks.length-1?nav:undefined));
   await write(SNAPSHOT,current);
-  return {active:true,changes:total};
+  if(events.length)await del(events.map(e=>e.path));
+  return {active:true,changes:total,events:events.length};
 }
 async function handleUpdate(u){
   const cb=u.callback_query;
@@ -168,6 +186,7 @@ export default async function handler(req,res){
     }
     if(req.method!=='POST')return reply(res,405,{error:'method'});
     const body=typeof req.body==='string'?JSON.parse(req.body):req.body;
+    if(body?.action==='event'){const result=await acceptEvent(req,body);return reply(res,result.status,result)}
     if(body?.action==='setup'){
       if(!equal(body.code,process.env.BOT_SETUP_CODE))return reply(res,403,{error:'invalid_code'});
       const username=await configure();
