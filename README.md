@@ -19,3 +19,9 @@ Multi-page portfolio with 31 public entries, 25 primary application links, eight
 - [Статистика / Statistics](https://genocide12.github.io/catalog/stats/)
 
 Static HTML, CSS and JavaScript. No build dependencies. Application functionality is not implied by a catalogue link.
+
+## Telegram / Уведомления
+
+[Настройка Telegram-бота / Telegram bot setup](https://gen-projects.vercel.app/bot/). The server-side bot uses the public GitHub API and a private Vercel Blob store. Owner-only subscription requires an activation code and a private chat. Daily notifications (06:15 UTC, Hobby schedule) cover new and updated public repositories. `/projects` lists public projects, `/suite` opens the suite, `/updates` checks changes, `/status` and `/stop` manage the owner subscription. GitHub Pages remains static; the Telegram endpoint runs only on Vercel. No credentials in the repository.
+
+Бот использует публичный GitHub API и закрытое хранилище Vercel. Уведомления владельцу после активации в личном чате — один раз в день; по команде `/updates` — дополнительная проверка. Закрытые репозитории не раскрываются.
