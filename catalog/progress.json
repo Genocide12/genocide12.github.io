@@ -1,0 +1,34 @@
+{
+  "updated": "2026-12-13",
+  "scope": "GEN Tools — восстановление веб-редакторов / browser recovery",
+  "total": 17,
+  "verified": [
+    "GenCAD",
+    "GenDeck",
+    "GenGrid",
+    "GenAnything"
+  ],
+  "tasks": [
+    {
+      "state": "done",
+      "ru": "Опубликованы четыре редактора; HTTP 200 и наличие WASM в HTML подтверждены.",
+      "en": "Four editors deployed; HTTP 200 and WASM loader presence verified."
+    },
+    {
+      "state": "next",
+      "ru": "GenPhoto, GenFilm, GenSound, GenWord, GenTexture: получены метаданные успешных артефактов, публикация не подтверждена.",
+      "en": "Five successful artifact records found; publication not verified."
+    },
+    {
+      "state": "blocked",
+      "ru": "GenVector и GenFig: превышен лимит времени Vercel. Нужна проверенная сборка вне этого лимита.",
+      "en": "GenVector and GenFig exceeded Vercel build time. Need verified builds outside that limit."
+    },
+    {
+      "state": "next",
+      "ru": "GenLight, GenPDF, GenEffect, GenDesign, GenSolid, GenArt: независимый рабочий веб-запуск не подтверждён.",
+      "en": "Independent working web launch not verified for six remaining tools."
+    }
+  ],
+  "note": "HTTP availability is not full functional verification."
+}

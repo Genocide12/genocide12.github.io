@@ -21,12 +21,15 @@ jobs:
           COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
         run: |
           set -euo pipefail
-          jq -n --arg message "${COMMIT_MESSAGE:-Manual project check}" '{action:"event",message:$message}' >/tmp/genrepos.json
+          jq -n --arg message "${COMMIT_MESSAGE:-Manual project check}" '{action:"event",message:$message,progress:true}' >/tmp/genrepos.json
           for i in $(seq 1 18); do
             TOKEN=$(curl -fsS --max-time 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fgen-projects.vercel.app%2Fapi%2Ftelegram" | jq -er '.value')
             echo "::add-mask::$TOKEN"
-            if curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/genrepos.json https://gen-projects.vercel.app/api/telegram | jq -e '.ok == true and .queued == true'; then
-              exit 0
+            if RESPONSE=$(curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/genrepos.json https://gen-projects.vercel.app/api/telegram) && printf '%s' "$RESPONSE" | jq -e '.ok == true and .queued == true' >/dev/null; then
+              printf '%s' "$RESPONSE" | jq '{queued,delivered,reason}'
+              if printf '%s' "$RESPONSE" | jq -e '.delivered == true' >/dev/null; then exit 0; fi
+              echo '::warning::Event queued, Telegram delivery not confirmed'
+              if printf '%s' "$RESPONSE" | jq -e '.reason == "owner_not_linked" or .reason == "subscription_disabled"' >/dev/null; then exit 0; fi
             fi
             sleep 15
           done

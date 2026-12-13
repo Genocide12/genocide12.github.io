@@ -10,3 +10,5 @@ body{background:radial-gradient(ellipse at 85% -15%,#1d3d44 0,transparent 38%),v
 
 /* Install actions are suppressed for the specific installed PWA. */
 [data-install][hidden],[data-confirm-installed][hidden]{display:none!important}.install-confirm{display:block;margin-top:8px;background:transparent;color:var(--blue);border:0;font:inherit;font-size:12px;padding:8px 0;cursor:pointer;text-align:left}.install-confirm:hover{text-decoration:underline}
+
+.progress-panel{padding:16px;border:1px solid var(--line);border-radius:14px;background:var(--panel)}.progress-panel progress{display:block;width:100%;height:12px;margin:9px 0;accent-color:#a7f3d0}.progress-task{border-top:1px solid var(--line);padding:10px 0}.progress-task p{font-size:13px;margin:4px 0}.progress-panel small{color:var(--muted)}

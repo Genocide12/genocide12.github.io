@@ -7,8 +7,8 @@ const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
 const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","-gen-engineering-suite","gen-vpn"]);
-const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v4.json';
-const commands=[{command:'app',description:'Открыть приложение / Open app'},{command:'menu',description:'Главное меню / Main menu'},{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
+const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v5.json';
+const commands=[{command:'progress',description:'Ход работы / Work progress'},{command:'test',description:'Проверить доставку / Test notifications'},{command:'resume',description:'Включить уведомления / Resume notifications'},{command:'app',description:'Открыть приложение / Open app'},{command:'menu',description:'Главное меню / Main menu'},{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
 const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-projects.vercel.app/catalog/suite/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
 const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
@@ -55,7 +55,7 @@ function privateProjects(){
 const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name.toLowerCase()==='filmotiv')));
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
 const appButton={text:'Приложение / App',web_app:{url:SITE+'/'}};
-const nav=[[appButton,{text:'Меню / Menu',callback_data:'menu'}],[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'}]];
+const nav=[[appButton,{text:'Меню / Menu',callback_data:'menu'}],[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'},{text:'Ход работы / Progress',callback_data:'progress'}]];
 const images={menu:'menu',projects:'projects',suite:'suite',digest:'digest',status:'status',chat:'chat',event:'event',error:'status'};
 const sendText=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
 async function send(chat,text,keyboard,kind='menu'){
@@ -134,16 +134,43 @@ async function subscribe(chat,code){
   await send(chat,'Уведомления подключены. Новые репозитории и изменения будут проверяться ежедневно. / Notifications enabled; repositories and changes are checked daily.',nav);
 }
 const EVENTS='telegram/events/';
+const LAST='telegram/last-delivery.json';
+async function progressText(){
+  const r=await fetch('https://raw.githubusercontent.com/Genocide12/genocide12.github.io/main/catalog/progress.json',{signal:AbortSignal.timeout(6000),cache:'no-store'});
+  if(!r.ok)throw Error('progress_unavailable');
+  const p=await r.json(),n=p.verified.length,total=p.total;
+  return 'GENRepos — ход работы\n'+p.scope+'\n'+n+' / '+total+' редакторов с подтверждённым HTTP-доступом ('+Math.round(n/total*100)+'%)\n'+'█'.repeat(Math.round(n/total*10))+'░'.repeat(10-Math.round(n/total*10))+'\n\n'+p.tasks.map(t=>(t.state==='done'?'Готово: ':t.state==='blocked'?'Проблема: ':'Осталось: ')+t.ru).join('\n\n')+'\n\nОбновлено: '+p.updated+'\nЭто отчёт проверок, не трансляция внутренних действий ChatGPT.\n'+SITE+'/catalog/status/';
+}
+async function progressMenu(chat){
+  const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Доступ только владельцу.',nav,'status');
+  return send(chat,await progressText(),nav,'status');
+}
+async function deliverEvent(owner,event){
+  const name=event.repo.split('/')[1];
+  try {
+    const msg=event.progress?await progressText():'GENRepos — обновление проекта\n\n'+name+'\n'+(event.message||'Новый коммит')+'\n\nКоммит: https://github.com/'+event.repo+'/commit/'+event.sha+'\nПроверка: https://github.com/'+event.repo+'/actions/runs/'+event.run;
+    const result=await send(owner.chat,msg,nav,event.progress?'status':'event');
+    const delivered=Number.isInteger(result?.message_id);
+    const reason=delivered?'telegram_accepted':'telegram_no_message_id';
+    await write(LAST,{at:new Date().toISOString(),delivered,reason}).catch(()=>{});
+    return {delivered,reason};
+  }catch(e){const reason=/^telegram_(?:\d+|network)$/.test(e?.message||'')?e.message:'delivery_error';await write(LAST,{at:new Date().toISOString(),delivered:false,reason}).catch(()=>{});return {delivered:false,reason}}
+}
 async function acceptEvent(req,body){
   const who=await identity(req.headers.authorization);if(!who)return {status:403,error:'event_unauthorized'};
   const raw=typeof body.message==='string'?body.message:'';
   const event={repo:who.repo,sha:who.sha,run:who.run,message:raw.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,240),received:new Date().toISOString()};
   const path=EVENTS+who.repo.split('/')[1].toLowerCase()+'-'+who.run+'.json';
-  let fresh=true;
-  try{await write(path,event,false)}catch(e){if(!await read(path))throw e;fresh=false}
-  let delivered=false;
-  if(fresh){try{const owner=await read(OWNER);if(owner?.enabled){const name=who.repo.split('/')[1];await send(owner.chat,'GENRepos • Обновление проекта\n\n'+name+'\n'+(event.message||'Новый коммит')+'\n\nКоммит: https://github.com/'+who.repo+'/commit/'+who.sha+'\nПроверка: https://github.com/'+who.repo+'/actions/runs/'+who.run,[[{text:'Репозиторий ↗',url:githubUrl(name)},{text:'Каталог ↗',url:SITE}]],'event');delivered=true}}catch{/* Still queued for the daily digest. */}}
-  return {status:200,ok:true,queued:true,delivered};
+  event.progress=who.repo==='Genocide12/genocide12.github.io'&&body.progress===true;
+  let existing=null;
+  try{await write(path,event,false)}catch(e){existing=await read(path);if(!existing)throw e}
+  if(existing?.delivered===true)return {status:200,ok:true,queued:true,delivered:true,reason:'already_delivered'};
+  const owner=await read(OWNER);
+  if(!owner?.enabled)return {status:200,ok:true,queued:true,delivered:false,reason:owner?'subscription_disabled':'owner_not_linked'};
+  const result=await deliverEvent(owner,existing||event);
+  if(result.delivered)await write(path,{...(existing||event),delivered:true});
+  console.info('GEN delivery:',result.reason);
+  return {status:200,ok:true,queued:true,...result};
 }
 async function pendingEvents(){
   const result=await list({prefix:EVENTS,limit:100});
@@ -173,6 +200,7 @@ async function digest(manualChat=null){
   }
   if(!total)lines.push('Изменений по снимку репозиториев за период нет.');
   if(events.length){lines.push('','Технические события GitHub: '+events.length);for(const {event:e} of events){const name=e.repo.split('/')[1];lines.push('• '+name+' — '+(e.message||'Обновление')+'\nКоммит: https://github.com/'+e.repo+'/commit/'+e.sha+'\nПроверка: https://github.com/'+e.repo+'/actions/runs/'+e.run+(fixed[name.toLowerCase()]?'\nСайт: '+fixed[name.toLowerCase()]:'') );}}
+  try{lines.push('',await progressText())}catch{}
   lines.push('','Статус приложений: '+SITE+'/catalog/status/','Каталог: '+SITE+'/catalog/','История чатов ChatGPT не подключена к этому серверу.');
   // Split on entry boundaries, not in the middle of URLs.
   const chunks=[];let chunk='';
@@ -193,6 +221,7 @@ async function handleUpdate(u){
     if(cb.data==='menu')return send(chat,'GEN Projects — главное меню / Main menu',nav);
     if(cb.data==='updates')return digest(chat);
     if(cb.data==='chat')return chatMenu(chat);
+    if(cb.data==='progress')return progressMenu(chat);
     if(/^p:\d{1,4}$/.test(cb.data||''))return page(chat,Number(cb.data.slice(2)),cb.message.message_id);
     return;
   }
@@ -203,6 +232,14 @@ async function handleUpdate(u){
   if(cmd==='/menu'||['меню','menu'].includes(m.text.trim().toLowerCase()))return send(chat,'GENRepos — главное меню / Main menu',nav,'menu');
   if(cmd==='/start'&&arg){const result=await subscribe(chat,arg);await showAppKeyboard(chat,m.from?.language_code).catch(()=>{});return result}
   if(cmd==='/subscribe')return subscribe(chat,arg);
+  if(cmd==='/progress')return progressMenu(chat);
+  if(cmd==='/test'||cmd==='/resume'){
+    const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Подписка не привязана к этому чату. Активируйте её личным кодом.',nav,'status');
+    if(cmd==='/resume')await write(OWNER,{chat,enabled:true});
+    const result=await send(chat,'GENRepos — тест доставки. Если видишь это сообщение, Telegram принял отправку. '+(cmd==='/resume'?'Уведомления включены.':''),nav,'status');
+    await write(LAST,{at:new Date().toISOString(),delivered:Number.isInteger(result?.message_id),reason:'manual_test'});
+    return;
+  }
   if(cmd==='/chat')return chatMenu(chat);
   if(cmd==='/linkchat'||cmd==='/unlinkchat'||cmd==='/profile'){
     const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Доступ только владельцу. / Owner only.',nav,'status');
@@ -218,7 +255,8 @@ async function handleUpdate(u){
     const owner=await read(OWNER);
     if(!owner||owner.chat!==chat)return send(chat,'Уведомления не привязаны к этому чату. / No subscription for this chat.',nav);
     if(cmd==='/stop'){await write(OWNER,{chat,enabled:false});return send(chat,'Уведомления отключены. / Notifications disabled.',nav)}
-    return send(chat,owner.enabled?'Уведомления включены. / Notifications enabled.':'Уведомления отключены. / Notifications disabled.',nav);
+    const last=await read(LAST).catch(()=>null);
+    return send(chat,(owner.enabled?'Уведомления включены.':'Уведомления отключены. /resume — включить.')+'\nПоследняя отправка: '+(last?(last.delivered?'принята Telegram':'не подтверждена')+' · '+last.at+' · '+last.reason:'нет записей')+'\n/progress — ход работы\n/test — проверка доставки',nav,'status');
   }
   if(cmd==='/start'){const owner=await read(OWNER);if(owner?.chat===chat)await refreshProfile().catch(()=>{});await showAppKeyboard(chat,m.from?.language_code).catch(()=>{})}
   return send(chat,'GENRepos • Центр проектов\n\nПриложения · GitHub · Vercel · релизы\nЕжедневная сводка и оперативные обновления\n\nProject catalogue and personal notifications.',nav,'menu');
