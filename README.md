@@ -3,9 +3,9 @@
 <!-- GEN-CATALOG-OVERVIEW -->
 ## О проекте / About
 
-**RU.** Единый публичный каталог GEN Projects: 31 карточка, 29 открытых репозиториев и 23 ссылки на приложения по состоянию на 13.12.2026. Поиск, фильтрация, инфографика и переключение RU/EN. Старые маршруты `/gp/`, `/fm/`, `/genopoisk/` и `infographic.html` сохранены.
+**RU.** Единый публичный каталог GEN Projects: 31 карточка, 29 открытых репозиториев и 25 ссылок на приложения и отдельный раздел 17 приложений GEN Suite по состоянию на 13.12.2026. Поиск, фильтрация, инфографика и переключение RU/EN. Старые маршруты `/gp/`, `/fm/`, `/genopoisk/` и `infographic.html` сохранены.
 
-**EN.** Unified public GEN Projects catalogue: 31 entries, 29 public repositories and 23 app links as of 13 Dec 2026. Includes search, category filters, statistics and RU/EN switching. Existing `/gp/`, `/fm/`, `/genopoisk/` and `infographic.html` routes are retained.
+**EN.** Unified public GEN Projects catalogue: 31 entries, 29 public repositories and 25 app links and a separate section for 17 GEN Suite applications as of 13 Dec 2026. Includes search, category filters, statistics and RU/EN switching. Existing `/gp/`, `/fm/`, `/genopoisk/` and `infographic.html` routes are retained.
 
 [Каталог / Portfolio](https://genocide12.github.io/) · [GitHub](https://github.com/Genocide12/genocide12.github.io) · [Открыть / Open](https://genocide12.github.io/)
 
