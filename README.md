@@ -1,22 +1,21 @@
-# genocide12.github.io
+# GEN Projects
 
-<!-- GEN-CATALOG-OVERVIEW -->
-## О проекте / About
+**Единый каталог цифровых проектов / Independent digital project portfolio**
 
-**RU.** Единый публичный каталог GEN Projects: 31 карточка, 29 открытых репозиториев и 25 ссылок на приложения и отдельный раздел 17 приложений GEN Suite по состоянию на 13.12.2026. Поиск, фильтрация, инфографика и переключение RU/EN. Старые маршруты `/gp/`, `/fm/`, `/genopoisk/` и `infographic.html` сохранены.
+[GitHub Pages](https://genocide12.github.io/) · [Vercel — панель проектов / dashboard](https://vercel.com/genocide12s-projects) · [GitHub](https://github.com/Genocide12)
 
-**EN.** Unified public GEN Projects catalogue: 31 entries, 29 public repositories and 25 app links and a separate section for 17 GEN Suite applications as of 13 Dec 2026. Includes search, category filters, statistics and RU/EN switching. Existing `/gp/`, `/fm/`, `/genopoisk/` and `infographic.html` routes are retained.
+## Русский
 
-[Каталог / Portfolio](https://genocide12.github.io/) · [GitHub](https://github.com/Genocide12/genocide12.github.io) · [Открыть / Open](https://genocide12.github.io/)
+Многостраничный каталог: 31 публичная карточка, 25 основных ссылок на приложения, 8 направлений и отдельный раздел 17 приложений GEN Suite. Поиск, постраничная навигация, RU/EN, статистика. Старые адреса кино-сервисов и инфографика сохранены.
 
-<!-- /GEN-CATALOG-OVERVIEW -->
+## English
 
-## Структура / Structure
+Multi-page portfolio with 31 public entries, 25 primary application links, eight categories and a separate 17-application GEN Suite section. Search, pagination, RU/EN and statistics. Existing film-service routes and infographic are preserved.
 
-- `index.html` — каталог и статистика / catalogue and statistics
-- `gp/`, `fm/`, `genopoisk/` — существующие точки входа / existing entry points
-- `infographic.html` — инфографика Filmotiv / Filmotiv infographic
+## Навигация / Navigation
 
-Для локального просмотра откройте `index.html` или запустите статический сервер из корня репозитория. / For local preview, open `index.html` or serve the repository root with a static HTTP server.
+- [Каталог / Catalogue](https://genocide12.github.io/catalog/)
+- [GEN Suite](https://genocide12.github.io/catalog/suite/)
+- [Статистика / Statistics](https://genocide12.github.io/catalog/stats/)
 
-Доступность отдельных приложений зависит от их собственных развёртываний. / Individual application availability depends on their own deployments.
+Static HTML, CSS and JavaScript. No build dependencies. Application functionality is not implied by a catalogue link.
