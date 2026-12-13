@@ -1,0 +1,25 @@
+{
+  "id": "/launch/lenia-aquarium/",
+  "name": "Lenia Aquarium",
+  "short_name": "Lenia Aquarium",
+  "description": "GEN Projects launcher: Lenia Aquarium",
+  "start_url": "/launch/lenia-aquarium/",
+  "scope": "/launch/lenia-aquarium/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/lenia-aquarium.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/lenia-aquarium.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

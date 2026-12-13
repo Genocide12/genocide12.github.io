@@ -1,0 +1,25 @@
+{
+  "id": "/launch/evocore/",
+  "name": "EvoCore",
+  "short_name": "EvoCore",
+  "description": "GEN Projects launcher: EvoCore",
+  "start_url": "/launch/evocore/",
+  "scope": "/launch/evocore/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/evocore.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/evocore.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gentexture/",
+  "name": "GenTexture",
+  "short_name": "GenTexture",
+  "description": "GEN Projects launcher: GenTexture",
+  "start_url": "/launch/gentexture/",
+  "scope": "/launch/gentexture/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gentexture.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gentexture.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

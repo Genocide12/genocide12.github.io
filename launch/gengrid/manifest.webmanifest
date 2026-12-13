@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gengrid/",
+  "name": "GenGrid",
+  "short_name": "GenGrid",
+  "description": "GEN Projects launcher: GenGrid",
+  "start_url": "/launch/gengrid/",
+  "scope": "/launch/gengrid/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gengrid.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gengrid.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

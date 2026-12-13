@@ -1,0 +1,25 @@
+{
+  "id": "/launch/landscape-dxf/",
+  "name": "Landscape DXF",
+  "short_name": "Landscape DXF",
+  "description": "GEN Projects launcher: Landscape DXF",
+  "start_url": "/launch/landscape-dxf/",
+  "scope": "/launch/landscape-dxf/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/landscape-dxf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/landscape-dxf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

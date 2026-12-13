@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genanything/",
+  "name": "GenAnything",
+  "short_name": "GenAnything",
+  "description": "GEN Projects launcher: GenAnything",
+  "start_url": "/launch/genanything/",
+  "scope": "/launch/genanything/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genanything.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genanything.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

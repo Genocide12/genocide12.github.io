@@ -1,0 +1,25 @@
+{
+  "id": "/launch/ai-engineer-path/",
+  "name": "AI Engineer Path",
+  "short_name": "AI Engineer Path",
+  "description": "GEN Projects launcher: AI Engineer Path",
+  "start_url": "/launch/ai-engineer-path/",
+  "scope": "/launch/ai-engineer-path/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/ai-engineer-path.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/ai-engineer-path.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

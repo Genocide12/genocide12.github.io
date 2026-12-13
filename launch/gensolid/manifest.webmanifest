@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gensolid/",
+  "name": "GenSolid",
+  "short_name": "GenSolid",
+  "description": "GEN Projects launcher: GenSolid",
+  "start_url": "/launch/gensolid/",
+  "scope": "/launch/gensolid/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gensolid.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gensolid.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

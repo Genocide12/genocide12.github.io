@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genopoisk-media/",
+  "name": "Genopoisk Media",
+  "short_name": "Genopoisk Media",
+  "description": "GEN Projects launcher: Genopoisk Media",
+  "start_url": "/launch/genopoisk-media/",
+  "scope": "/launch/genopoisk-media/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genopoisk-media.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genopoisk-media.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

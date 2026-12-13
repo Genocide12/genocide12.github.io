@@ -1,0 +1,25 @@
+{
+  "id": "/launch/realtime-voice-changer/",
+  "name": "Realtime Voice Changer",
+  "short_name": "Realtime Voice Changer",
+  "description": "GEN Projects launcher: Realtime Voice Changer",
+  "start_url": "/launch/realtime-voice-changer/",
+  "scope": "/launch/realtime-voice-changer/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/realtime-voice-changer.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/realtime-voice-changer.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

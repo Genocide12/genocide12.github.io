@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genfig/",
+  "name": "GenFig",
+  "short_name": "GenFig",
+  "description": "GEN Projects launcher: GenFig",
+  "start_url": "/launch/genfig/",
+  "scope": "/launch/genfig/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genfig.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genfig.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

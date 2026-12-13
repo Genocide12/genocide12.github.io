@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genpdf/",
+  "name": "GenPDF",
+  "short_name": "GenPDF",
+  "description": "GEN Projects launcher: GenPDF",
+  "start_url": "/launch/genpdf/",
+  "scope": "/launch/genpdf/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genpdf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genpdf.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

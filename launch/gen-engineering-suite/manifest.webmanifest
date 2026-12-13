@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gen-engineering-suite/",
+  "name": "GEN Engineering Suite",
+  "short_name": "GEN Engineering Suite",
+  "description": "GEN Projects launcher: GEN Engineering Suite",
+  "start_url": "/launch/gen-engineering-suite/",
+  "scope": "/launch/gen-engineering-suite/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gen-engineering-suite.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gen-engineering-suite.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

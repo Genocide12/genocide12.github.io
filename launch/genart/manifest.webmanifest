@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genart/",
+  "name": "GenArt",
+  "short_name": "GenArt",
+  "description": "GEN Projects launcher: GenArt",
+  "start_url": "/launch/genart/",
+  "scope": "/launch/genart/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genart.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genart.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

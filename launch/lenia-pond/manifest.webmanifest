@@ -1,0 +1,25 @@
+{
+  "id": "/launch/lenia-pond/",
+  "name": "Lenia Pond",
+  "short_name": "Lenia Pond",
+  "description": "GEN Projects launcher: Lenia Pond",
+  "start_url": "/launch/lenia-pond/",
+  "scope": "/launch/lenia-pond/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/lenia-pond.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/lenia-pond.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

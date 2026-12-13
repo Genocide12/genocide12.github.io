@@ -1,0 +1,25 @@
+{
+  "id": "/launch/pz-workshop-doctor/",
+  "name": "PZ Workshop Doctor",
+  "short_name": "PZ Workshop Doctor",
+  "description": "GEN Projects launcher: PZ Workshop Doctor",
+  "start_url": "/launch/pz-workshop-doctor/",
+  "scope": "/launch/pz-workshop-doctor/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/pz-workshop-doctor.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/pz-workshop-doctor.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

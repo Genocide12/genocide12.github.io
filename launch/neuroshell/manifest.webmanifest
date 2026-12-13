@@ -1,0 +1,25 @@
+{
+  "id": "/launch/neuroshell/",
+  "name": "NeuroShell",
+  "short_name": "NeuroShell",
+  "description": "GEN Projects launcher: NeuroShell",
+  "start_url": "/launch/neuroshell/",
+  "scope": "/launch/neuroshell/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/neuroshell.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/neuroshell.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

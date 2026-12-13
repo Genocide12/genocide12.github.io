@@ -1,0 +1,25 @@
+{
+  "id": "/launch/skills-collection/",
+  "name": "Skills Collection",
+  "short_name": "Skills Collection",
+  "description": "GEN Projects launcher: Skills Collection",
+  "start_url": "/launch/skills-collection/",
+  "scope": "/launch/skills-collection/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/skills-collection.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/skills-collection.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

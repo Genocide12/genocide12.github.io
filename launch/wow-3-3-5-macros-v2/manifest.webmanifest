@@ -1,0 +1,25 @@
+{
+  "id": "/launch/wow-3-3-5-macros-v2/",
+  "name": "WoW 3.3.5 Macros v2",
+  "short_name": "WoW 3.3.5 Macros v2",
+  "description": "GEN Projects launcher: WoW 3.3.5 Macros v2",
+  "start_url": "/launch/wow-3-3-5-macros-v2/",
+  "scope": "/launch/wow-3-3-5-macros-v2/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/wow-3-3-5-macros-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/wow-3-3-5-macros-v2.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

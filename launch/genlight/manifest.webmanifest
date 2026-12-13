@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genlight/",
+  "name": "GenLight",
+  "short_name": "GenLight",
+  "description": "GEN Projects launcher: GenLight",
+  "start_url": "/launch/genlight/",
+  "scope": "/launch/genlight/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genlight.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genlight.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/launch/norsu-norsu/",
+  "name": "НОРСУ / NORSU",
+  "short_name": "НОРСУ / NORSU",
+  "description": "GEN Projects launcher: НОРСУ / NORSU",
+  "start_url": "/launch/norsu-norsu/",
+  "scope": "/launch/norsu-norsu/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/norsu-norsu.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/norsu-norsu.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

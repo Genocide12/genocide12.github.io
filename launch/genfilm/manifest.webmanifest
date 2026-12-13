@@ -1,0 +1,25 @@
+{
+  "id": "/launch/genfilm/",
+  "name": "GenFilm",
+  "short_name": "GenFilm",
+  "description": "GEN Projects launcher: GenFilm",
+  "start_url": "/launch/genfilm/",
+  "scope": "/launch/genfilm/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/genfilm.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/genfilm.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "id": "/launch/task-manager-api/",
+  "name": "Task Manager API",
+  "short_name": "Task Manager API",
+  "description": "GEN Projects launcher: Task Manager API",
+  "start_url": "/launch/task-manager-api/",
+  "scope": "/launch/task-manager-api/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/task-manager-api.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/task-manager-api.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

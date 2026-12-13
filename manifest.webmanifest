@@ -1,0 +1,57 @@
+{
+  "id": "/",
+  "name": "GEN Projects",
+  "short_name": "GEN Projects",
+  "description": "Independent digital projects / Каталог цифровых проектов",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/portal-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/portal.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ],
+  "shortcuts": [
+    {
+      "name": "All projects",
+      "url": "/catalog/",
+      "icons": [
+        {
+          "src": "/catalog/icons/portal.png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "GEN Suite",
+      "url": "/catalog/suite/",
+      "icons": [
+        {
+          "src": "/catalog/icons/gen-engineering-suite.png",
+          "sizes": "512x512"
+        }
+      ]
+    },
+    {
+      "name": "Statistics",
+      "url": "/catalog/stats/",
+      "icons": [
+        {
+          "src": "/catalog/icons/portal.png",
+          "sizes": "512x512"
+        }
+      ]
+    }
+  ]
+}

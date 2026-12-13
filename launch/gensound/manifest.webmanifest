@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gensound/",
+  "name": "GenSound",
+  "short_name": "GenSound",
+  "description": "GEN Projects launcher: GenSound",
+  "start_url": "/launch/gensound/",
+  "scope": "/launch/gensound/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gensound.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gensound.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

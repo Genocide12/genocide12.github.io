@@ -1,0 +1,25 @@
+{
+  "id": "/launch/goldberg-bell/",
+  "name": "Goldberg Bell",
+  "short_name": "Goldberg Bell",
+  "description": "GEN Projects launcher: Goldberg Bell",
+  "start_url": "/launch/goldberg-bell/",
+  "scope": "/launch/goldberg-bell/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/goldberg-bell.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/goldberg-bell.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

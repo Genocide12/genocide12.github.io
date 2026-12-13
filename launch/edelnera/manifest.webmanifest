@@ -1,0 +1,25 @@
+{
+  "id": "/launch/edelnera/",
+  "name": "EDELNERA",
+  "short_name": "EDELNERA",
+  "description": "GEN Projects launcher: EDELNERA",
+  "start_url": "/launch/edelnera/",
+  "scope": "/launch/edelnera/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/edelnera.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/edelnera.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

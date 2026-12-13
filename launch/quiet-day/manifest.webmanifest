@@ -1,0 +1,25 @@
+{
+  "id": "/launch/quiet-day/",
+  "name": "Quiet Day",
+  "short_name": "Quiet Day",
+  "description": "GEN Projects launcher: Quiet Day",
+  "start_url": "/launch/quiet-day/",
+  "scope": "/launch/quiet-day/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/quiet-day.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/quiet-day.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

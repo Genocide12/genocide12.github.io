@@ -1,0 +1,25 @@
+{
+  "id": "/launch/project-management-system/",
+  "name": "Project Management System",
+  "short_name": "Project Management Sys",
+  "description": "GEN Projects launcher: Project Management System",
+  "start_url": "/launch/project-management-system/",
+  "scope": "/launch/project-management-system/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/project-management-system.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/project-management-system.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

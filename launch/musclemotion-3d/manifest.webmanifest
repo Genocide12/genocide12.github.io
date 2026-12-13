@@ -1,0 +1,25 @@
+{
+  "id": "/launch/musclemotion-3d/",
+  "name": "MuscleMotion 3D",
+  "short_name": "MuscleMotion 3D",
+  "description": "GEN Projects launcher: MuscleMotion 3D",
+  "start_url": "/launch/musclemotion-3d/",
+  "scope": "/launch/musclemotion-3d/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/musclemotion-3d.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/musclemotion-3d.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

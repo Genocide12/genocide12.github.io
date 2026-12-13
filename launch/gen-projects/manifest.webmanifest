@@ -1,0 +1,25 @@
+{
+  "id": "/launch/gen-projects/",
+  "name": "GEN Projects",
+  "short_name": "GEN Projects",
+  "description": "GEN Projects launcher: GEN Projects",
+  "start_url": "/launch/gen-projects/",
+  "scope": "/launch/gen-projects/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/gen-projects.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/gen-projects.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

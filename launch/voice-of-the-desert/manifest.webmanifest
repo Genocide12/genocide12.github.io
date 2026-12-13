@@ -1,0 +1,25 @@
+{
+  "id": "/launch/voice-of-the-desert/",
+  "name": "Voice of the Desert",
+  "short_name": "Voice of the Desert",
+  "description": "GEN Projects launcher: Voice of the Desert",
+  "start_url": "/launch/voice-of-the-desert/",
+  "scope": "/launch/voice-of-the-desert/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/voice-of-the-desert.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/voice-of-the-desert.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

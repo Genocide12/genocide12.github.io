@@ -1,0 +1,25 @@
+{
+  "id": "/launch/filmotiv/",
+  "name": "Filmotiv",
+  "short_name": "Filmotiv",
+  "description": "GEN Projects launcher: Filmotiv",
+  "start_url": "/launch/filmotiv/",
+  "scope": "/launch/filmotiv/",
+  "display": "standalone",
+  "background_color": "#0e1520",
+  "theme_color": "#111827",
+  "icons": [
+    {
+      "src": "/catalog/icons/filmotiv.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/catalog/icons/filmotiv.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
