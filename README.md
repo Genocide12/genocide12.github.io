@@ -33,3 +33,7 @@ The owner's private repository inventory is stored as a sensitive production env
 GEN Projects поддерживает установку как PWA: [главная](https://genocide12.github.io/) → «Установить». В каждой из 48 карточек есть отдельный именованный ярлык `/launch/<slug>/`, индивидуальная PNG-иконка и манифест. Для внешних сайтов ярлык открывает исходный адрес; если приложение имеет собственную PWA, его можно установить непосредственно из его браузерной страницы. Исходники без веб-редактора обозначены отдельно. Офлайн-кэш ограничен порталом и ярлыками; API, Telegram и другие приложения не кэшируются.
 
 GEN Projects can be installed as a PWA. Every catalogue entry and GEN Suite component has a dedicated named launcher, a PNG icon and a manifest. External sites remain external; install their native PWA directly where supported. Source-only launchers do not create a web editor. Offline caching is limited to portal and launcher resources, not APIs, Telegram or other apps.
+
+## Проверка состояния / Health audit
+
+[Состояние проектов / Project health](https://genocide12.github.io/catalog/status/) — статический снимок проверок CI и HTTP на 13.12.2026. Ссылки на отдельные редакторы GEN Suite не считаются рабочими, пока не проверены по HTTP; ошибки сборки и отсутствующие веб-версии обозначены отдельно.
