@@ -27,7 +27,7 @@ jobs:
             echo "::add-mask::$TOKEN"
             if RESPONSE=$(curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/genrepos.json https://gen-projects.vercel.app/api/telegram) && printf '%s' "$RESPONSE" | jq -e '.ok == true and .queued == true' >/dev/null; then
               printf '%s' "$RESPONSE" | jq '{queued,delivered,reason}'
-              if printf '%s' "$RESPONSE" | jq -e '.delivered == true' >/dev/null; then exit 0; fi
+              if printf '%s' "$RESPONSE" | jq -e '.delivered == true and (.reason == "telegram_accepted" or .reason == "already_delivered")' >/dev/null; then exit 0; fi
               echo '::warning::Event queued, Telegram delivery not confirmed'
               if printf '%s' "$RESPONSE" | jq -e '.reason == "owner_not_linked" or .reason == "subscription_disabled"' >/dev/null; then exit 0; fi
             fi

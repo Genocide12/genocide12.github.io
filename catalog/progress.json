@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-13",
+  "updated": "2026-12-13T21:54:00+03:00",
   "scope": "GEN Tools — восстановление веб-редакторов / browser recovery",
   "total": 17,
   "verified": [
@@ -16,13 +16,13 @@
     },
     {
       "state": "next",
-      "ru": "GenPhoto, GenFilm, GenSound, GenWord, GenTexture: получены метаданные успешных артефактов, публикация не подтверждена.",
-      "en": "Five successful artifact records found; publication not verified."
+      "ru": "GenPhoto, GenFilm, GenSound, GenWord, GenTexture и GenFig: подготовка кандидатов завершилась успешным CI (49148257138); публикация и проверка HTTP ещё не выполнены.",
+      "en": "Six candidate editors: staging CI passed (49148257138); production publication and HTTP checks pending."
     },
     {
       "state": "blocked",
-      "ru": "GenVector и GenFig: превышен лимит времени Vercel. Нужна проверенная сборка вне этого лимита.",
-      "en": "GenVector and GenFig exceeded Vercel build time. Need verified builds outside that limit."
+      "ru": "GenVector: превышен лимит времени Vercel. GenFig: исходная сборка Vercel также превысила лимит, подготовлен кандидат для публикации.",
+      "en": "GenVector exceeded the Vercel build time. GenFig also timed out in Vercel; a staging candidate is available."
     },
     {
       "state": "next",
@@ -30,5 +30,6 @@
       "en": "Independent working web launch not verified for six remaining tools."
     }
   ],
-  "note": "HTTP availability is not full functional verification."
+  "note": "HTTP availability is not full functional verification.",
+  "evidence": "https://github.com/Genocide12/-GEN-Engineering-Suite/actions/runs/49148257138"
 }
