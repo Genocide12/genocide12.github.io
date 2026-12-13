@@ -27,3 +27,9 @@ Static HTML, CSS and JavaScript. No build dependencies. Application functionalit
 Бот использует публичный GitHub API и закрытое хранилище Vercel. Уведомления владельцу после активации в личном чате — один раз в день; по команде `/updates` — дополнительная проверка. Закрытые репозитории не раскрываются.
 
 The owner's private repository inventory is stored as a sensitive production environment variable and is shown only in the activated private Telegram chat. The public website and public bot menu never expose private repository names. / Закрытые репозитории доступны только в привязанном личном чате владельца; публичные страницы их не раскрывают.
+
+## Установка / Installation
+
+GEN Projects поддерживает установку как PWA: [главная](https://genocide12.github.io/) → «Установить». В каждой из 48 карточек есть отдельный именованный ярлык `/launch/<slug>/`, индивидуальная PNG-иконка и манифест. Для внешних сайтов ярлык открывает исходный адрес; если приложение имеет собственную PWA, его можно установить непосредственно из его браузерной страницы. Исходники без веб-редактора обозначены отдельно. Офлайн-кэш ограничен порталом и ярлыками; API, Telegram и другие приложения не кэшируются.
+
+GEN Projects can be installed as a PWA. Every catalogue entry and GEN Suite component has a dedicated named launcher, a PNG icon and a manifest. External sites remain external; install their native PWA directly where supported. Source-only launchers do not create a web editor. Offline caching is limited to portal and launcher resources, not APIs, Telegram or other apps.
