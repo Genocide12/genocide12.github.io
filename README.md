@@ -1,4 +1,17 @@
+<!-- GEN-REPO-SHOWCASE -->
+<p align="center"><img src=".github/gen-cover.svg" alt="GEN Projects — project cover" width="100%"></p>
+
 # GEN Projects
+
+[Русский](#русский) · [English](#english) · [Live website](https://genocide12.github.io/) · [Vercel](https://gen-projects.vercel.app/) · [Releases](https://github.com/Genocide12/genocide12.github.io/releases) · [Issues](https://github.com/Genocide12/genocide12.github.io/issues)
+
+**RU:** Единый каталог цифровых проектов, устанавливаемые ярлыки и состояние сборок.
+
+**EN:** Unified digital project catalogue, installable launchers and build health.
+
+[Инструкции / Setup and release notes](.github/GEN-GUIDE.md)
+
+<!-- /GEN-REPO-SHOWCASE -->
 
 **Единый каталог цифровых проектов / Independent digital project portfolio**
 
