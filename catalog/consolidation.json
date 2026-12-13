@@ -1,5 +1,5 @@
 {
-  "version": 2,
+  "version": 3,
   "aliases": {
     "wow-335-macros": "wow-335-macros-v2",
     "filmotiv-media": "Filmotiv",
@@ -7,8 +7,7 @@
     "genopoisk-media": "Filmotiv",
     "lenia": "lenia-pond",
     "lenia-aquarium": "lenia-pond",
-    "dev-skills": "skills-collection",
-    "agent-skills": "skills-collection"
+    "dev-skills": "skills-collection"
   },
   "instructions": "One card per canonical family. Keep aliases out of public catalogue and bot project lists; preserve existing live URLs. Do not copy private content into public repositories or delete legacy deployments before migration verification."
 }

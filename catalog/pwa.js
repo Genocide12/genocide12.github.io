@@ -6,7 +6,8 @@ const ru=()=>document.documentElement.lang!=="en";
 const standalone=()=>window.matchMedia("(display-mode: standalone)").matches||window.matchMedia("(display-mode: window-controls-overlay)").matches||navigator.standalone===true;
 const prefix="gen-projects:installed:v1:";
 const contextKey="gen-projects:pwa-window:v1";
-const appKey=path=>{const match=path.match(/^\/launch\/([a-z0-9-]+)(?:\/|$)/);return match?match[1]:"portal"};
+const routeAliases={"wow-3-3-5-macros":"wow-3-3-5-macros-v2","genopoisk":"filmotiv","genopoisk-media":"filmotiv","filmotiv-media":"filmotiv","lenia":"lenia-pond","lenia-aquarium":"lenia-pond","dev-skills":"skills-collection"};
+const appKey=path=>{const match=path.match(/^\/launch\/([a-z0-9-]+)(?:\/|$)/);return match?(routeAliases[match[1]]||match[1]):"portal"};
 const current=appKey(location.pathname);
 const read=(store,key)=>{try{return store().getItem(key)}catch{return null}};
 const write=(store,key,value)=>{try{store().setItem(key,value)}catch{}};
@@ -18,7 +19,7 @@ function detectLaunch(){
   if(!context){context=current;write(session,contextKey,current)}
   memory.add(context);write(local,prefix+context,"1");
 }
-function isInstalled(key){return memory.has(key)||read(local,prefix+key)==="1"}
+function isInstalled(key){return memory.has(key)||read(local,prefix+key)==="1"||Object.keys(routeAliases).some(a=>routeAliases[a]===key&&read(local,prefix+a)==="1")}
 function mark(key){memory.add(key);write(local,prefix+key,"1");refresh()}
 function refresh(){
   detectLaunch();

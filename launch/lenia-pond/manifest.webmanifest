@@ -1,8 +1,8 @@
 {
   "id": "/launch/lenia-pond/",
-  "name": "Lenia Pond",
-  "short_name": "Lenia Pond",
-  "description": "GEN Projects launcher: Lenia Pond",
+  "name": "Lenia",
+  "short_name": "Lenia",
+  "description": "GEN Projects · Lenia",
   "start_url": "/launch/lenia-pond/",
   "scope": "/launch/lenia-pond/",
   "display": "standalone",

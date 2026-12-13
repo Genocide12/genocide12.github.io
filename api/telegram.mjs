@@ -6,7 +6,7 @@ const SITE='https://gen-projects.vercel.app';
 const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
-const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","agent-skills"]);
+const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills"]);
 const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json';
 const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Engineering Suite'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
 const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-engineering-suite.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};

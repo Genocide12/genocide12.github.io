@@ -1,8 +1,8 @@
 {
   "id": "/launch/filmotiv/",
-  "name": "Filmotiv",
-  "short_name": "Filmotiv",
-  "description": "GEN Projects launcher: Filmotiv",
+  "name": "Filmotiv / Genopoisk",
+  "short_name": "Filmotiv / Genopoisk",
+  "description": "GEN Projects · Filmotiv / Genopoisk",
   "start_url": "/launch/filmotiv/",
   "scope": "/launch/filmotiv/",
   "display": "standalone",

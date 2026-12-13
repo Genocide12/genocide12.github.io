@@ -1,8 +1,8 @@
 {
   "id": "/launch/skills-collection/",
-  "name": "Skills Collection",
-  "short_name": "Skills Collection",
-  "description": "GEN Projects launcher: Skills Collection",
+  "name": "GEN Skills",
+  "short_name": "GEN Skills",
+  "description": "GEN Projects · GEN Skills",
   "start_url": "/launch/skills-collection/",
   "scope": "/launch/skills-collection/",
   "display": "standalone",
