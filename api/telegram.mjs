@@ -6,11 +6,11 @@ const SITE='https://gen-projects.vercel.app';
 const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
-const retired=new Set(['wow-335-macros','filmotiv-media']);
+const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","agent-skills"]);
 const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json';
 const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Engineering Suite'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
 const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-engineering-suite.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
-const published=[{name:'Genopoisk',site:'https://genopoisk.vercel.app/'},{name:'Filmotiv',site:'https://filmotiv.vercel.app/'}];
+const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}};
 const githubUrl=n=>'https://github.com/'+ACCOUNT+'/'+encodeURIComponent(n);
@@ -52,7 +52,7 @@ function privateProjects(){
   if(!Array.isArray(rows))throw Error('private_inventory_format');
   return rows.filter(r=>typeof r.name==='string'&&!retired.has(r.name.toLowerCase())&&/^[A-Za-z0-9_.-]+$/.test(r.name)&&/^\d+$/.test(String(r.id))).map(r=>({id:String(r.id),name:r.name,pushed:r.pushed??null,site:safeUrl(r.site),private:true}));
 }
-const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:r.name+' 🔒',site:r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name===p.name)));
+const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name.toLowerCase()==='filmotiv')));
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
 const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'}]];
 const images={menu:'portal',projects:'project-management-system',suite:'gen-engineering-suite',digest:'portal',status:'portal',error:'portal'};

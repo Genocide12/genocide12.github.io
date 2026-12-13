@@ -1,8 +1,14 @@
 {
-  "version": 1,
+  "version": 2,
   "aliases": {
     "wow-335-macros": "wow-335-macros-v2",
-    "filmotiv-media": "Filmotiv"
+    "filmotiv-media": "Filmotiv",
+    "genopoisk": "Filmotiv",
+    "genopoisk-media": "Filmotiv",
+    "lenia": "lenia-pond",
+    "lenia-aquarium": "lenia-pond",
+    "dev-skills": "skills-collection",
+    "agent-skills": "skills-collection"
   },
-  "instructions": "Exclude alias repositories from separate catalogue cards and bot project lists; link canonical project. Do not delete legacy repositories before verified migration."
+  "instructions": "One card per canonical family. Keep aliases out of public catalogue and bot project lists; preserve existing live URLs. Do not copy private content into public repositories or delete legacy deployments before migration verification."
 }
