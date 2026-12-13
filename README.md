@@ -2,7 +2,7 @@
 
 **Единый каталог цифровых проектов / Independent digital project portfolio**
 
-[GitHub Pages](https://genocide12.github.io/) · [Vercel — панель проектов / dashboard](https://vercel.com/genocide12s-projects) · [GitHub](https://github.com/Genocide12)
+[GitHub Pages](https://genocide12.github.io/) · [Vercel — сайт / website](https://gen-projects.vercel.app/) · [Vercel — управление / dashboard](https://vercel.com/genocide12s-projects/gen-projects) · [GitHub](https://github.com/Genocide12)
 
 ## Русский
 
