@@ -6,11 +6,11 @@
 
 ## Русский
 
-Многостраничный каталог: 31 публичная карточка, 25 основных ссылок на приложения, 8 направлений и отдельный раздел 17 приложений GEN Suite. Поиск, постраничная навигация, RU/EN, статистика. Старые адреса кино-сервисов и инфографика сохранены.
+Многостраничный каталог: 30 публичных карточек, 24 основных ссылок на приложения, 8 направлений и отдельный раздел 17 приложений GEN Suite. Поиск, постраничная навигация, RU/EN, статистика. Старые адреса кино-сервисов и инфографика сохранены.
 
 ## English
 
-Multi-page portfolio with 31 public entries, 25 primary application links, eight categories and a separate 17-application GEN Suite section. Search, pagination, RU/EN and statistics. Existing film-service routes and infographic are preserved.
+Multi-page portfolio with 30 public entries, 24 primary application links, eight categories and a separate 17-application GEN Suite section. Search, pagination, RU/EN and statistics. Existing film-service routes and infographic are preserved.
 
 ## Навигация / Navigation
 
@@ -30,10 +30,12 @@ The owner's private repository inventory is stored as a sensitive production env
 
 ## Установка / Installation
 
-GEN Projects поддерживает установку как PWA: [главная](https://genocide12.github.io/) → «Установить». В каждой из 48 карточек есть отдельный именованный ярлык `/launch/<slug>/`, индивидуальная PNG-иконка и манифест. Для внешних сайтов ярлык открывает исходный адрес; если приложение имеет собственную PWA, его можно установить непосредственно из его браузерной страницы. Исходники без веб-редактора обозначены отдельно. Офлайн-кэш ограничен порталом и ярлыками; API, Telegram и другие приложения не кэшируются.
+GEN Projects поддерживает установку как PWA: [главная](https://genocide12.github.io/) → «Установить». В каждой из 47 карточек есть отдельный именованный ярлык `/launch/<slug>/`, индивидуальная PNG-иконка и манифест. Для внешних сайтов ярлык открывает исходный адрес; если приложение имеет собственную PWA, его можно установить непосредственно из его браузерной страницы. Исходники без веб-редактора обозначены отдельно. Офлайн-кэш ограничен порталом и ярлыками; API, Telegram и другие приложения не кэшируются.
 
-GEN Projects can be installed as a PWA. Every catalogue entry and GEN Suite component has a dedicated named launcher, a PNG icon and a manifest. External sites remain external; install their native PWA directly where supported. Source-only launchers do not create a web editor. Offline caching is limited to portal and launcher resources, not APIs, Telegram or other apps.
+GEN Projects can be installed as a PWA. Every active catalogue entry and GEN Suite component has a dedicated named launcher, a PNG icon and a manifest. External sites remain external; install their native PWA directly where supported. Source-only launchers do not create a web editor. Offline caching is limited to portal and launcher resources, not APIs, Telegram or other apps.
 
 ## Проверка состояния / Health audit
 
 [Состояние проектов / Project health](https://genocide12.github.io/catalog/status/) — статический снимок проверок CI и HTTP на 13.12.2026. Ссылки на отдельные редакторы GEN Suite не считаются рабочими, пока не проверены по HTTP; ошибки сборки и отсутствующие веб-версии обозначены отдельно.
+
+WoW 3.3.5: единая карточка ведёт на v2; прежний ярлык перенаправляется. / A single WoW entry points to v2; the legacy shortcut redirects.

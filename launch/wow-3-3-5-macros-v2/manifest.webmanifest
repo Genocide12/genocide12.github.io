@@ -1,8 +1,8 @@
 {
   "id": "/launch/wow-3-3-5-macros-v2/",
-  "name": "WoW 3.3.5 Macros v2",
-  "short_name": "WoW 3.3.5 Macros v2",
-  "description": "GEN Projects launcher: WoW 3.3.5 Macros v2",
+  "name": "WoW 3.3.5 Macros",
+  "short_name": "WoW 3.3.5",
+  "description": "Unified macro, talent and build guide",
   "start_url": "/launch/wow-3-3-5-macros-v2/",
   "scope": "/launch/wow-3-3-5-macros-v2/",
   "display": "standalone",
