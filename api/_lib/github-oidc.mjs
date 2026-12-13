@@ -1,7 +1,7 @@
 import {createPublicKey,verify} from 'node:crypto';
 const issuer='https://token.actions.githubusercontent.com';
 const audience='https://gen-projects.vercel.app/api/telegram';
-const allowed=new Map([['Genocide12/Genopoisk','.github/workflows/notify-telegram.yml'],['Genocide12/Filmotiv','.github/workflows/notify-telegram.yml'],['Genocide12/trading-sim','.github/workflows/notify-deploy.yml']]);
+const allowed=new Map([['Genocide12/Genopoisk','.github/workflows/notify-telegram.yml'],['Genocide12/Filmotiv','.github/workflows/notify-telegram.yml'],['Genocide12/trading-sim','.github/workflows/notify-deploy.yml'],['Genocide12/genocide12.github.io','.github/workflows/genrepos-events.yml']]);
 let keys=[],expires=0;
 export async function identity(header){
   try{

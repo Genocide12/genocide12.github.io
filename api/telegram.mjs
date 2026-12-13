@@ -7,8 +7,8 @@ const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
 const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","-gen-engineering-suite","gen-vpn"]);
-const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json';
-const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
+const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v3.json';
+const commands=[{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
 const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-projects.vercel.app/catalog/suite/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
 const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
@@ -20,7 +20,7 @@ async function tg(method,data={}){
   const token=process.env.TELEGRAM_BOT_TOKEN;
   if(!token)throw Error('bot_not_configured');
   let r;
-  try{r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',headers:{'content-type':'application/json'},body:JSON.stringify(data),signal:AbortSignal.timeout(12000)})}catch{throw Error('telegram_network')};
+  try{r=await fetch('https://api.telegram.org/bot'+token+'/'+method,{method:'POST',...(data instanceof FormData?{body:data}:{headers:{'content-type':'application/json'},body:JSON.stringify(data)}),signal:AbortSignal.timeout(12000)})}catch{throw Error('telegram_network')};
   const v=await r.json().catch(()=>({}));
   if(!r.ok||!v.ok)throw Error('telegram_'+r.status);
   return v.result;
@@ -54,16 +54,16 @@ function privateProjects(){
 }
 const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name.toLowerCase()==='filmotiv')));
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
-const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'}]];
-const images={menu:'portal',projects:'project-management-system',suite:'gen-engineering-suite',digest:'portal',status:'portal',error:'portal'};
+const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'}]];
+const images={menu:'menu',projects:'projects',suite:'suite',digest:'digest',status:'status',chat:'chat',event:'event',error:'status'};
 const sendText=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
 async function send(chat,text,keyboard,kind='menu'){
   const markup=keyboard?{reply_markup:{inline_keyboard:keyboard}}:{};
   // Telegram photo captions are limited to 1024 characters; preserve longer reports in full.
   try{
-    const photo=SITE+'/catalog/icons/'+(images[kind]||images.menu)+'.png';
+    const photo=PAGES+'/bot/art/'+(images[kind]||images.menu)+'.png';
     if(text.length<=950)return await tg('sendPhoto',{chat_id:chat,photo,caption:text,...markup});
-    await tg('sendPhoto',{chat_id:chat,photo,caption:'GENRepos — сводка / Digest'});
+    await tg('sendPhoto',{chat_id:chat,photo,caption:'GENRepos • '+(kind==='digest'?'DAILY REPORT':kind==='event'?'PROJECT UPDATE':'PROJECT HUB')});
   }catch{ /* Send the text even when the image service is unavailable. */ }
   return sendText(chat,text,keyboard);
 }
@@ -79,13 +79,41 @@ async function page(chat,n=0,messageId=null){
   if(messageId){try{return await tg('editMessageCaption',{chat_id:chat,message_id:messageId,caption:text,reply_markup:{inline_keyboard:buttons}})}catch{try{return await tg('editMessageText',{chat_id:chat,message_id:messageId,text,reply_markup:{inline_keyboard:buttons}})}catch{}}}
   return send(chat,text,buttons,'projects');
 }
+async function refreshProfile(force=false){
+  if(!force){const done=await read(PROFILE).catch(()=>null);if(done?.ok)return done}
+  const me=await tg('getMe');
+  if(String(me?.username||'').toLowerCase()!=='gen_repos_bot')throw Error('unexpected_bot');
+  const ru='GENRepos — персональный центр цифровых проектов. Каталог приложений, GitHub, Vercel, релизы, события сборок и ежедневная сводка. Личные уведомления доступны только владельцу. /chat — переход в ChatGPT.';
+  const en='GENRepos is a personal project hub. Applications, GitHub, Vercel, releases, build events and a daily digest. Private updates are owner-only. /chat opens ChatGPT.';
+  const sr='GENRepos · проекты, релизы, сайты и ежедневная сводка.',se='GENRepos · projects, releases, websites and daily updates.';
+  const calls=[];
+  for(const [lang,name,desc,short] of [['','GENRepos | Project Hub',ru,sr],['ru','GENRepos | Проекты',ru,sr],['en','GENRepos | Project Hub',en,se]]){
+    const l=lang?{language_code:lang}:{};
+    calls.push(['name'+lang,'setMyName',{name,...l}],['description'+lang,'setMyDescription',{description:desc,...l}],['short'+lang,'setMyShortDescription',{short_description:short,...l}],['commands'+lang,'setMyCommands',{commands:commands.map(x=>({command:x.command,description:lang?x.description.split(' / ')[lang==='en'?1:0]||x.description:x.description})),...l}]);
+  }
+  calls.push(['menu','setChatMenuButton',{menu_button:{type:'commands'}}]);
+  const checks=Object.fromEntries(await Promise.all(calls.map(async ([key,method,data])=>[key,await tg(method,data).then(()=>true).catch(()=>false)])));
+  try{const r=await fetch(PAGES+'/bot/art/avatar.jpg',{signal:AbortSignal.timeout(8000)});if(!r.ok)throw Error('avatar_unavailable');const form=new FormData();form.append('photo',JSON.stringify({type:'static',photo:'attach://avatar'}));form.append('avatar',new Blob([await r.arrayBuffer()],{type:'image/jpeg'}),'genrepos.jpg');await tg('setMyProfilePhoto',form);checks.avatar=true}catch{checks.avatar=false}
+  const result={ok:Object.values(checks).every(Boolean),checks,updated:new Date().toISOString()};
+  await write(PROFILE,result).catch(()=>{});return result;
+}
+function privateChatUrl(raw){
+  const m=String(raw||'').match(/^https:\/\/(?:chatgpt\.com|chat\.openai\.com)\/c\/([0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12})\/?$/i);
+  return m?'https://chatgpt.com/c/'+m[1]:null;
+}
+async function chatMenu(chat){
+  const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Личная связь доступна только владельцу. / Owner-only chat link.',nav,'chat');
+  const record=await read(CHAT_LINK),url=privateChatUrl(record?.url);
+  const buttons=[[{text:url?'Открыть этот чат / Open linked chat':'Открыть ChatGPT / Open ChatGPT',url:url||'https://chatgpt.com/'}],[{text:'⌂ Меню / Menu',callback_data:'menu'}]];
+  return send(chat,(url?'Ссылка на личный чат сохранена. Открывай её, чтобы продолжить диалог.':'Скопируй личный URL из браузера (chatgpt.com/c/...) и отправь /linkchat URL. Не создавай публичную ссылку Share.')+'\n\nTelegram не может записывать сообщения прямо в существующий чат ChatGPT. Кнопка открывает диалог, где можно отправить сообщение вручную. / Direct message injection is not supported.',buttons,'chat');
+}
 async function configure(){
   const me=await tg('getMe');
   if(!me?.username||!me.is_bot)throw Error('invalid_bot');
   if(!process.env.TELEGRAM_WEBHOOK_SECRET)throw Error('missing_webhook_secret');
   await tg('setWebhook',{url:SITE+'/api/telegram',secret_token:process.env.TELEGRAM_WEBHOOK_SECRET,allowed_updates:['message','callback_query']});
   await tg('setMyCommands',{commands});
-  await tg('setMyShortDescription',{short_description:'GENRepos — проекты, сайты, обновления и ежедневная сводка.'}).catch(()=>{});
+  await refreshProfile().catch(()=>{});
   return me.username;
 }
 async function subscribe(chat,code){
@@ -106,8 +134,11 @@ async function acceptEvent(req,body){
   const raw=typeof body.message==='string'?body.message:'';
   const event={repo:who.repo,sha:who.sha,run:who.run,message:raw.replace(/[\x00-\x1f\x7f]/g,' ').slice(0,240),received:new Date().toISOString()};
   const path=EVENTS+who.repo.split('/')[1].toLowerCase()+'-'+who.run+'.json';
-  try{await write(path,event,false)}catch(e){if(!await read(path))throw e}
-  return {status:200,ok:true,queued:true};
+  let fresh=true;
+  try{await write(path,event,false)}catch(e){if(!await read(path))throw e;fresh=false}
+  let delivered=false;
+  if(fresh){try{const owner=await read(OWNER);if(owner?.enabled){const name=who.repo.split('/')[1];await send(owner.chat,'GENRepos • Обновление проекта\n\n'+name+'\n'+(event.message||'Новый коммит')+'\n\nКоммит: https://github.com/'+who.repo+'/commit/'+who.sha+'\nПроверка: https://github.com/'+who.repo+'/actions/runs/'+who.run,[[{text:'Репозиторий ↗',url:githubUrl(name)},{text:'Каталог ↗',url:SITE}]],'event');delivered=true}}catch{/* Still queued for the daily digest. */}}
+  return {status:200,ok:true,queued:true,delivered};
 }
 async function pendingEvents(){
   const result=await list({prefix:EVENTS,limit:100});
@@ -156,6 +187,7 @@ async function handleUpdate(u){
     if(cb.data==='noop')return;
     if(cb.data==='menu')return send(chat,'GEN Projects — главное меню / Main menu',nav);
     if(cb.data==='updates')return digest(chat);
+    if(cb.data==='chat')return chatMenu(chat);
     if(/^p:\d{1,4}$/.test(cb.data||''))return page(chat,Number(cb.data.slice(2)),cb.message.message_id);
     return;
   }
@@ -164,6 +196,14 @@ async function handleUpdate(u){
   const [raw,arg]=m.text.trim().split(/\s+/,2),cmd=raw.split('@')[0].toLowerCase();
   if(cmd==='/start'&&arg)return subscribe(chat,arg);
   if(cmd==='/subscribe')return subscribe(chat,arg);
+  if(cmd==='/chat')return chatMenu(chat);
+  if(cmd==='/linkchat'||cmd==='/unlinkchat'||cmd==='/profile'){
+    const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Доступ только владельцу. / Owner only.',nav,'status');
+    if(cmd==='/profile'){const result=await refreshProfile(true);const ok=Object.entries(result.checks).filter(x=>x[1]).length;return send(chat,'GENRepos — оформление\nНастройки Telegram: '+ok+'/'+Object.keys(result.checks).length+'\nАватар: '+(result.checks.avatar?'обновлён':'не подтверждён')+'\n'+(result.ok?'Профиль обновлён.':'Не все настройки приняты Telegram.'),nav,'status')}
+    if(cmd==='/unlinkchat'){await write(CHAT_LINK,{url:null});return send(chat,'Привязка удалена. / Link removed.',nav,'chat')}
+    const url=privateChatUrl(arg);if(!url)return send(chat,'Используй /linkchat https://chatgpt.com/c/… (личная ссылка, не Share).',nav,'chat');
+    await write(CHAT_LINK,{url});return chatMenu(chat);
+  }
   if(cmd==='/projects')return page(chat);
   if(cmd==='/suite')return send(chat,'GEN Tools — 17 приложений / applications',[[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
   if(cmd==='/updates'||cmd==='/digest')return digest(chat);
@@ -173,7 +213,8 @@ async function handleUpdate(u){
     if(cmd==='/stop'){await write(OWNER,{chat,enabled:false});return send(chat,'Уведомления отключены. / Notifications disabled.',nav)}
     return send(chat,owner.enabled?'Уведомления включены. / Notifications enabled.':'Уведомления отключены. / Notifications disabled.',nav);
   }
-  return send(chat,'GEN Projects\nКаталог приложений, исходников и обновлений. / Application catalogue, source links and updates.',nav);
+  if(cmd==='/start'){const owner=await read(OWNER);if(owner?.chat===chat)await refreshProfile().catch(()=>{})}
+  return send(chat,'GENRepos • Центр проектов\n\nПриложения · GitHub · Vercel · релизы\nЕжедневная сводка и оперативные обновления\n\nProject catalogue and personal notifications.',nav,'menu');
 }
 export default async function handler(req,res){
   try{
@@ -182,6 +223,7 @@ export default async function handler(req,res){
       const info=await tg('getWebhookInfo');
       if(!info.url)await configure();
       if(info.url&&info.url!==SITE+'/api/telegram')return reply(res,409,{error:'webhook_changed'});
+      await refreshProfile().catch(()=>{});
       return reply(res,200,{ok:true,...await digest()});
     }
     if(req.method!=='POST')return reply(res,405,{error:'method'});

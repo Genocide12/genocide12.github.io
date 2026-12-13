@@ -60,3 +60,7 @@ WoW 3.3.5: единая карточка ведёт на v2; прежний яр
 Единые семейства / Unified families: WoW 3.3.5, Filmotiv / Genopoisk, Lenia (core, Aquarium, Pond), GEN Skills. Старые адреса сохранены для совместимости; aliases не добавлять повторно. / Legacy URLs remain compatible; do not re-add aliases.
 
 Старые страницы GEN VPN и GEN Engineering Suite исключены из каталога; индивидуальные редакторы сохранены в GEN Tools. / Retired hub cards removed; individual editors remain in GEN Tools.
+
+## GENRepos — связь с ChatGPT / Chat link
+
+[Telegram @Gen_repos_bot](https://t.me/Gen_repos_bot). /chat opens a private conversation URL, linked by the owner using /linkchat. No conversation is made public. Telegram cannot write directly into an existing ChatGPT conversation. /profile refreshes the bot's localized name, descriptions, commands and avatar. Project events are queued for the digest and delivered immediately to the activated owner when possible.

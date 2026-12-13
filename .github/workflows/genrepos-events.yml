@@ -1,0 +1,33 @@
+name: GENRepos portal events
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'api/telegram.mjs'
+      - 'api/_lib/github-oidc.mjs'
+      - 'catalog/**'
+      - 'index.html'
+      - '.github/workflows/genrepos-events.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+  id-token: write
+jobs:
+  forward:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Send portal update to the private GENRepos owner
+        env:
+          COMMIT_MESSAGE: ${{ github.event.head_commit.message }}
+        run: |
+          set -euo pipefail
+          jq -n --arg message "${COMMIT_MESSAGE:-Manual project check}" '{action:"event",message:$message}' >/tmp/genrepos.json
+          for i in $(seq 1 18); do
+            TOKEN=$(curl -fsS --max-time 20 -H "Authorization: Bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "${ACTIONS_ID_TOKEN_REQUEST_URL}&audience=https%3A%2F%2Fgen-projects.vercel.app%2Fapi%2Ftelegram" | jq -er '.value')
+            echo "::add-mask::$TOKEN"
+            if curl -fsS --max-time 30 -H "Authorization: Bearer $TOKEN" -H "Content-Type: application/json" --data-binary @/tmp/genrepos.json https://gen-projects.vercel.app/api/telegram | jq -e '.ok == true and .queued == true'; then
+              exit 0
+            fi
+            sleep 15
+          done
+          exit 1
