@@ -6,10 +6,10 @@ const SITE='https://gen-projects.vercel.app';
 const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
-const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills"]);
+const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","-gen-engineering-suite","gen-vpn"]);
 const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json';
-const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Engineering Suite'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
-const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-engineering-suite.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
+const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
+const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-projects.vercel.app/catalog/suite/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
 const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}};
@@ -165,7 +165,7 @@ async function handleUpdate(u){
   if(cmd==='/start'&&arg)return subscribe(chat,arg);
   if(cmd==='/subscribe')return subscribe(chat,arg);
   if(cmd==='/projects')return page(chat);
-  if(cmd==='/suite')return send(chat,'GEN Engineering Suite — 17 приложений / applications',[[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
+  if(cmd==='/suite')return send(chat,'GEN Tools — 17 приложений / applications',[[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
   if(cmd==='/updates'||cmd==='/digest')return digest(chat);
   if(cmd==='/stop'||cmd==='/status'){
     const owner=await read(OWNER);
