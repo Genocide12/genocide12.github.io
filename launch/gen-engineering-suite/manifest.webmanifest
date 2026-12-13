@@ -10,6 +10,12 @@
   "theme_color": "#111827",
   "icons": [
     {
+      "src": "/catalog/icons/gen-engineering-suite-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/catalog/icons/gen-engineering-suite.png",
       "sizes": "512x512",
       "type": "image/png",

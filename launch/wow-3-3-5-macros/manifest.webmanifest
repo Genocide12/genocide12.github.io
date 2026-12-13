@@ -10,6 +10,12 @@
   "theme_color": "#111827",
   "icons": [
     {
+      "src": "/catalog/icons/wow-3-3-5-macros-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
       "src": "/catalog/icons/wow-3-3-5-macros.png",
       "sizes": "512x512",
       "type": "image/png",
