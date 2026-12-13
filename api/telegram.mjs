@@ -4,10 +4,12 @@ import { timingSafeEqual } from 'node:crypto';
 const SITE='https://gen-projects.vercel.app';
 const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
+// Retired aliases stay reachable but are not separate projects.
+const retired=new Set(['wow-335-macros','filmotiv-media']);
 const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json';
-const commands=[{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Engineering Suite'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
-const fixed={'genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-engineering-suite.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
-const published=[{name:'Genopoisk',site:PAGES+'/gp/'},{name:'Filmotiv',site:PAGES+'/fm/'}];
+const commands=[{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Engineering Suite'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
+const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://gen-engineering-suite.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
+const published=[{name:'Genopoisk',site:'https://genopoisk.vercel.app/'},{name:'Filmotiv',site:'https://filmotiv.vercel.app/'}];
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}};
 const githubUrl=n=>'https://github.com/'+ACCOUNT+'/'+encodeURIComponent(n);
@@ -37,7 +39,7 @@ async function repos(){
     const r=await fetch('https://api.github.com/users/'+ACCOUNT+'/repos?type=owner&sort=full_name&per_page=100&page='+page,{headers:{accept:'application/vnd.github+json','user-agent':'GEN-Projects-Notifications'},signal:AbortSignal.timeout(10000)});
     if(!r.ok)throw Error('github_'+r.status);
     const v=await r.json();if(!Array.isArray(v))throw Error('github_format');
-    all.push(...v.filter(x=>x.private===false&&x.owner?.login?.toLowerCase()===ACCOUNT.toLowerCase()&&!x.archived));
+    all.push(...v.filter(x=>x.private===false&&x.owner?.login?.toLowerCase()===ACCOUNT.toLowerCase()&&!x.archived&&!retired.has(x.name.toLowerCase())));
     if(v.length<100)break;
     if(page===10)throw Error('github_pagination_limit');
   }
@@ -47,12 +49,23 @@ function privateProjects(){
   if(!process.env.OWNER_PROJECTS_JSON)return [];
   const rows=JSON.parse(process.env.OWNER_PROJECTS_JSON);
   if(!Array.isArray(rows))throw Error('private_inventory_format');
-  return rows.filter(r=>typeof r.name==='string'&&/^[A-Za-z0-9_.-]+$/.test(r.name)&&/^\d+$/.test(String(r.id))).map(r=>({id:String(r.id),name:r.name,pushed:r.pushed??null,site:safeUrl(r.site),private:true}));
+  return rows.filter(r=>typeof r.name==='string'&&!retired.has(r.name.toLowerCase())&&/^[A-Za-z0-9_.-]+$/.test(r.name)&&/^\d+$/.test(String(r.id))).map(r=>({id:String(r.id),name:r.name,pushed:r.pushed??null,site:safeUrl(r.site),private:true}));
 }
 const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:r.name+' 🔒',site:r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name===p.name)));
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
 const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'}]];
-const send=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
+const images={menu:'portal',projects:'project-management-system',suite:'gen-engineering-suite',digest:'portal',status:'portal',error:'portal'};
+const sendText=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
+async function send(chat,text,keyboard,kind='menu'){
+  const markup=keyboard?{reply_markup:{inline_keyboard:keyboard}}:{};
+  // Telegram photo captions are limited to 1024 characters; preserve longer reports in full.
+  try{
+    const photo=SITE+'/catalog/icons/'+(images[kind]||images.menu)+'.png';
+    if(text.length<=950)return await tg('sendPhoto',{chat_id:chat,photo,caption:text,...markup});
+    await tg('sendPhoto',{chat_id:chat,photo,caption:'GENRepos — сводка / Digest'});
+  }catch{ /* Send the text even when the image service is unavailable. */ }
+  return sendText(chat,text,keyboard);
+}
 async function page(chat,n=0,messageId=null){
   const owner=await read(OWNER);const isOwner=owner?.chat===chat;const rows=rowsFor(await repos(),isOwner?privateProjects():[]);const size=7,total=Math.max(1,Math.ceil(rows.length/size));n=Math.max(0,Math.min(n,total-1));
   const buttons=rows.slice(n*size,(n+1)*size).map(x=>{
@@ -62,8 +75,8 @@ async function page(chat,n=0,messageId=null){
   const pager=[];if(n>0)pager.push({text:'←',callback_data:'p:'+(n-1)});pager.push({text:(n+1)+' / '+total,callback_data:'noop'});if(n+1<total)pager.push({text:'→',callback_data:'p:'+(n+1)});
   buttons.push(pager,[{text:'⌂ Меню / Menu',callback_data:'menu'}]);
   const text='GEN Projects\n'+(isOwner?'Все проекты / All projects: ':'Публичные проекты / Public projects: ')+rows.length+'\nСтраница / Page '+(n+1)+' / '+total;
-  if(messageId)return tg('editMessageText',{chat_id:chat,message_id:messageId,text,reply_markup:{inline_keyboard:buttons}});
-  return send(chat,text,buttons);
+  if(messageId){try{return await tg('editMessageCaption',{chat_id:chat,message_id:messageId,caption:text,reply_markup:{inline_keyboard:buttons}})}catch{try{return await tg('editMessageText',{chat_id:chat,message_id:messageId,text,reply_markup:{inline_keyboard:buttons}})}catch{}}}
+  return send(chat,text,buttons,'projects');
 }
 async function configure(){
   const me=await tg('getMe');
@@ -71,6 +84,7 @@ async function configure(){
   if(!process.env.TELEGRAM_WEBHOOK_SECRET)throw Error('missing_webhook_secret');
   await tg('setWebhook',{url:SITE+'/api/telegram',secret_token:process.env.TELEGRAM_WEBHOOK_SECRET,allowed_updates:['message','callback_query']});
   await tg('setMyCommands',{commands});
+  await tg('setMyShortDescription',{short_description:'GENRepos — проекты, сайты, обновления и ежедневная сводка.'}).catch(()=>{});
   return me.username;
 }
 async function subscribe(chat,code){
@@ -90,18 +104,28 @@ async function digest(manualChat=null){
   if(!owner||!owner.enabled){if(manualChat)await send(manualChat,'Подписка не активна. / Subscription is inactive.',nav);return {active:false}}
   if(manualChat&&manualChat!==owner.chat){await send(manualChat,'Уведомления доступны владельцу. / Owner-only notifications.',nav);return {active:false}}
   const current=snapshot(await repos()),previous=await read(SNAPSHOT);
-  if(!previous){await write(SNAPSHOT,current);if(manualChat)await send(owner.chat,'Список проектов сохранён. / Baseline saved.',nav);return {active:true,changes:0}}
+  if(!previous){await write(SNAPSHOT,current);await send(owner.chat,'GENRepos — первоначальный список сохранён. Отслеживается '+Object.keys(current).length+' проектов.',nav,'digest');return {active:true,changes:0}}
   const added=[],changed=[];
   for(const [id,p] of Object.entries(current)){const old=previous[id];if(!old)added.push(p);else if(old.pushed!==p.pushed||old.name!==p.name||old.site!==p.site)changed.push(p)}
   const total=added.length+changed.length;
-  if(total||manualChat){
-    const lines=['GEN Projects — обновления / Updates',''];
-    if(added.length)lines.push('🆕 Новые / New: '+added.length,...added.slice(0,12).map(p=>'• '+p.name+(p.private?' 🔒':'')+' — '+githubUrl(p.name)));
-    if(changed.length)lines.push('🔄 Изменения / Updated: '+changed.length,...changed.slice(0,12).map(p=>'• '+p.name+(p.private?' 🔒':'')+' — '+githubUrl(p.name)));
-    if(!total)lines.push('Новых изменений нет. / No new changes.');
-    lines.push('','Каталог / Catalogue: '+SITE+'/catalog/');
-    await send(owner.chat,lines.join('\n').slice(0,3900),nav);
+  const date=new Intl.DateTimeFormat('ru-RU',{timeZone:'Europe/Moscow',dateStyle:'long'}).format(new Date());
+  const lines=['GENRepos — '+date,'','Новые репозитории: '+added.length+' · Изменения: '+changed.length,'Всего отслеживается: '+Object.keys(current).length,''];
+  const sections=[['Новые проекты',added],['Обновлённые проекты',changed]];
+  for(const [title,items] of sections){
+    if(!items.length)continue;
+    lines.push(title);
+    for(const p of items){
+      lines.push('• '+p.name+(p.private?' 🔒':'')+'\nРепозиторий: '+githubUrl(p.name)+(p.site?'\nСайт: '+p.site:''));
+    }
+    lines.push('');
   }
+  if(!total)lines.push('Изменений репозиториев за период нет.');
+  lines.push('','Статус приложений: '+SITE+'/catalog/status/','Каталог: '+SITE+'/catalog/','История чатов ChatGPT не подключена к этому серверу.');
+  // Split on entry boundaries, not in the middle of URLs.
+  const chunks=[];let chunk='';
+  for(const line of lines){if(chunk.length+line.length+1>3700){chunks.push(chunk);chunk=''}chunk+=(chunk?'\n':'')+line}
+  if(chunk)chunks.push(chunk);
+  for(let i=0;i<chunks.length;i++)await (i===0?send(owner.chat,chunks[i],nav,'digest'):sendText(owner.chat,chunks[i],i===chunks.length-1?nav:undefined));
   await write(SNAPSHOT,current);
   return {active:true,changes:total};
 }
@@ -123,8 +147,8 @@ async function handleUpdate(u){
   if(cmd==='/start'&&arg)return subscribe(chat,arg);
   if(cmd==='/subscribe')return subscribe(chat,arg);
   if(cmd==='/projects')return page(chat);
-  if(cmd==='/suite')return send(chat,'GEN Engineering Suite — 17 приложений / applications',[[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]]);
-  if(cmd==='/updates')return digest(chat);
+  if(cmd==='/suite')return send(chat,'GEN Engineering Suite — 17 приложений / applications',[[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
+  if(cmd==='/updates'||cmd==='/digest')return digest(chat);
   if(cmd==='/stop'||cmd==='/status'){
     const owner=await read(OWNER);
     if(!owner||owner.chat!==chat)return send(chat,'Уведомления не привязаны к этому чату. / No subscription for this chat.',nav);

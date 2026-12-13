@@ -1,0 +1,8 @@
+{
+  "version": 1,
+  "aliases": {
+    "wow-335-macros": "wow-335-macros-v2",
+    "filmotiv-media": "Filmotiv"
+  },
+  "instructions": "Exclude alias repositories from separate catalogue cards and bot project lists; link canonical project. Do not delete legacy repositories before verified migration."
+}

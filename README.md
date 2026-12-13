@@ -39,3 +39,7 @@ GEN Projects can be installed as a PWA. Every active catalogue entry and GEN Sui
 [Состояние проектов / Project health](https://genocide12.github.io/catalog/status/) — статический снимок проверок CI и HTTP на 13.12.2026. Ссылки на отдельные редакторы GEN Suite не считаются рабочими, пока не проверены по HTTP; ошибки сборки и отсутствующие веб-версии обозначены отдельно.
 
 WoW 3.3.5: единая карточка ведёт на v2; прежний ярлык перенаправляется. / A single WoW entry points to v2; the legacy shortcut redirects.
+
+## Consolidation policy / Объединение
+
+`catalog/consolidation.json` records retired aliases. Keep a single card for the canonical project when synchronising new repositories. Old URLs are retained for compatibility. GENRepos sends one illustrated daily report at 06:15 UTC (09:15 MSK), including days without changes. Private inventory is a snapshot, not live GitHub access. ChatGPT conversation history is not available to the server.
