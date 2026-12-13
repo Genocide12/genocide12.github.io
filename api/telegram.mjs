@@ -43,19 +43,25 @@ async function repos(){
   }
   return all.sort((a,b)=>a.name.localeCompare(b.name,'en'));
 }
-const rowsFor=items=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(published);
-const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]));
+function privateProjects(){
+  if(!process.env.OWNER_PROJECTS_JSON)return [];
+  const rows=JSON.parse(process.env.OWNER_PROJECTS_JSON);
+  if(!Array.isArray(rows))throw Error('private_inventory_format');
+  return rows.filter(r=>typeof r.name==='string'&&/^[A-Za-z0-9_.-]+$/.test(r.name)&&/^\d+$/.test(String(r.id))).map(r=>({id:String(r.id),name:r.name,pushed:r.pushed??null,site:safeUrl(r.site),private:true}));
+}
+const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:r.name+' 🔒',site:r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name===p.name)));
+const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
 const nav=[[{text:'🌐 GEN Projects',url:SITE},{text:'GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'GEN Suite',url:SITE+'/catalog/suite/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'}]];
 const send=(chat,text,keyboard)=>tg('sendMessage',{chat_id:chat,text,link_preview_options:{is_disabled:true},...(keyboard?{reply_markup:{inline_keyboard:keyboard}}:{})});
 async function page(chat,n=0,messageId=null){
-  const rows=rowsFor(await repos());const size=7,total=Math.max(1,Math.ceil(rows.length/size));n=Math.max(0,Math.min(n,total-1));
+  const owner=await read(OWNER);const isOwner=owner?.chat===chat;const rows=rowsFor(await repos(),isOwner?privateProjects():[]);const size=7,total=Math.max(1,Math.ceil(rows.length/size));n=Math.max(0,Math.min(n,total-1));
   const buttons=rows.slice(n*size,(n+1)*size).map(x=>{
     if(x.site&&x.code)return [{text:x.name.slice(0,42)+' ↗',url:x.site},{text:'GitHub',url:x.code}];
     return [{text:x.name.slice(0,55)+' ↗',url:x.site||x.code}];
   });
   const pager=[];if(n>0)pager.push({text:'←',callback_data:'p:'+(n-1)});pager.push({text:(n+1)+' / '+total,callback_data:'noop'});if(n+1<total)pager.push({text:'→',callback_data:'p:'+(n+1)});
   buttons.push(pager,[{text:'⌂ Меню / Menu',callback_data:'menu'}]);
-  const text='GEN Projects\nПубличные проекты / Public projects: '+rows.length+'\nСтраница / Page '+(n+1)+' / '+total;
+  const text='GEN Projects\n'+(isOwner?'Все проекты / All projects: ':'Публичные проекты / Public projects: ')+rows.length+'\nСтраница / Page '+(n+1)+' / '+total;
   if(messageId)return tg('editMessageText',{chat_id:chat,message_id:messageId,text,reply_markup:{inline_keyboard:buttons}});
   return send(chat,text,buttons);
 }
@@ -77,7 +83,7 @@ async function subscribe(chat,code){
     await write(OWNER,{chat,enabled:true},false);
     await write(SNAPSHOT,baseline);
   }else await write(OWNER,{chat,enabled:true});
-  await send(chat,'Уведомления подключены. Новые публичные репозитории и изменения будут проверяться ежедневно. / Notifications enabled; public repositories and changes are checked daily.',nav);
+  await send(chat,'Уведомления подключены. Новые репозитории и изменения будут проверяться ежедневно. / Notifications enabled; repositories and changes are checked daily.',nav);
 }
 async function digest(manualChat=null){
   const owner=await read(OWNER);
@@ -90,8 +96,8 @@ async function digest(manualChat=null){
   const total=added.length+changed.length;
   if(total||manualChat){
     const lines=['GEN Projects — обновления / Updates',''];
-    if(added.length)lines.push('🆕 Новые / New: '+added.length,...added.slice(0,12).map(p=>'• '+p.name+' — '+githubUrl(p.name)));
-    if(changed.length)lines.push('🔄 Изменения / Updated: '+changed.length,...changed.slice(0,12).map(p=>'• '+p.name+' — '+githubUrl(p.name)));
+    if(added.length)lines.push('🆕 Новые / New: '+added.length,...added.slice(0,12).map(p=>'• '+p.name+(p.private?' 🔒':'')+' — '+githubUrl(p.name)));
+    if(changed.length)lines.push('🔄 Изменения / Updated: '+changed.length,...changed.slice(0,12).map(p=>'• '+p.name+(p.private?' 🔒':'')+' — '+githubUrl(p.name)));
     if(!total)lines.push('Новых изменений нет. / No new changes.');
     lines.push('','Каталог / Catalogue: '+SITE+'/catalog/');
     await send(owner.chat,lines.join('\n').slice(0,3900),nav);
