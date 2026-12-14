@@ -1,35 +1,87 @@
 {
-  "updated": "2026-12-13T21:54:00+03:00",
-  "scope": "GEN Tools — восстановление веб-редакторов / browser recovery",
-  "total": 17,
+  "version": 2,
+  "mode": "canonical-suite",
+  "updated": "2026-12-14T04:36:30Z",
+  "scope": "GEN Suite — доступность единого рабочего пространства / Integrated workspace availability",
+  "site": "https://my-craft-suite-hub.vercel.app/",
+  "total": 25,
   "verified": [
     "GenCAD",
-    "GenDeck",
+    "GenPhoto",
+    "GenFilm",
     "GenGrid",
-    "GenAnything"
+    "GenDeck",
+    "GenSound",
+    "GenPDF",
+    "GenFig"
+  ],
+  "checks": [
+    {
+      "name": "GenCAD",
+      "route": "https://my-craft-suite-hub.vercel.app/open/gencad",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-cad/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenPhoto",
+      "route": "https://my-craft-suite-hub.vercel.app/open/genphoto",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-photo/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenFilm",
+      "route": "https://my-craft-suite-hub.vercel.app/open/genfilm",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-film/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenGrid",
+      "route": "https://my-craft-suite-hub.vercel.app/open/gengrid",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-grid/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenDeck",
+      "route": "https://my-craft-suite-hub.vercel.app/open/gendeck",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-deck/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenSound",
+      "route": "https://my-craft-suite-hub.vercel.app/open/gensound",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/gen-sound/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenPDF",
+      "route": "https://my-craft-suite-hub.vercel.app/open/genpdf",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/pdfcraft/index.html?lang=ru",
+      "http": 200
+    },
+    {
+      "name": "GenFig",
+      "route": "https://my-craft-suite-hub.vercel.app/open/genfig",
+      "entry": "https://my-craft-suite-hub.vercel.app/app/figcraft/index.html?lang=ru",
+      "http": 200
+    }
   ],
   "tasks": [
     {
       "state": "done",
-      "ru": "Опубликованы четыре редактора; HTTP 200 и наличие WASM в HTML подтверждены.",
-      "en": "Four editors deployed; HTTP 200 and WASM loader presence verified."
+      "ru": "Единый GEN Suite: главная страница и programs.json отвечают HTTP 200; в актуальном каталоге 25 программ.",
+      "en": "The unified GEN Suite homepage and programs.json return HTTP 200; the current catalog lists 25 programs."
+    },
+    {
+      "state": "done",
+      "ru": "HTTP 200 подтверждён для маршрутов открытия и отдельных HTML-входов внутри Suite: GenCAD, GenPhoto, GenFilm, GenGrid, GenDeck, GenSound, GenPDF, GenFig.",
+      "en": "HTTP 200 verified for the launch routes and actual HTML entry points within Suite: GenCAD, GenPhoto, GenFilm, GenGrid, GenDeck, GenSound, GenPDF, GenFig."
     },
     {
       "state": "next",
-      "ru": "GenPhoto, GenFilm, GenSound, GenWord, GenTexture и GenFig: подготовка кандидатов завершилась успешным CI (49148257138); публикация и проверка HTTP ещё не выполнены.",
-      "en": "Six candidate editors: staging CI passed (49148257138); production publication and HTTP checks pending."
-    },
-    {
-      "state": "blocked",
-      "ru": "GenVector: превышен лимит времени Vercel. GenFig: исходная сборка Vercel также превысила лимит, подготовлен кандидат для публикации.",
-      "en": "GenVector exceeded the Vercel build time. GenFig also timed out in Vercel; a staging candidate is available."
-    },
-    {
-      "state": "next",
-      "ru": "GenLight, GenPDF, GenEffect, GenDesign, GenSolid, GenArt: независимый рабочий веб-запуск не подтверждён.",
-      "en": "Independent working web launch not verified for six remaining tools."
+      "ru": "Оставшиеся 17 программ и функциональные сценарии всех программ ещё не проверены в этом аудите. Это не означает, что они не работают.",
+      "en": "The remaining 17 programs and functional scenarios of all programs have not yet been tested in this audit. This does not imply they are broken."
     }
   ],
-  "note": "HTTP availability is not full functional verification.",
-  "evidence": "https://github.com/Genocide12/-GEN-Engineering-Suite/actions/runs/49148257138"
+  "note": "HTTP availability is not full functional verification. Legacy standalone recovery is no longer tracked.",
+  "evidence": "https://my-craft-suite-hub.vercel.app/programs.json"
 }

@@ -9,7 +9,7 @@
     "lenia-aquarium": "lenia-pond",
     "dev-skills": "skills-collection"
   },
-  "instructions": "One card per canonical family. Keep aliases out of public catalogue and bot project lists; preserve existing live URLs. Do not copy private content into public repositories or delete legacy deployments before migration verification. Do not recreate the old GEN VPN or Engineering Suite portal cards. The Engineering Suite repository remains the source of individual editors; retain verified editor deep links until replacement deployment works.",
+  "instructions": "One card per canonical family. Keep aliases out of public catalogue and bot project lists; preserve existing live URLs. Do not copy private content into public repositories or delete legacy deployments. Do not recreate the old GEN VPN or Engineering Suite portal cards. GEN Suite uses only https://my-craft-suite-hub.vercel.app/ and its verified internal routes. Do not restore or deploy retired standalone editors; do not modify the working Suite source.",
   "hiddenProjects": [
     "-GEN-Engineering-Suite",
     "gen-vpn"

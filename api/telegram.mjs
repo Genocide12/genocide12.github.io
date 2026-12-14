@@ -155,8 +155,9 @@ const LAST='telegram/last-delivery.json';
 async function progressText(){
   const r=await fetch('https://raw.githubusercontent.com/Genocide12/genocide12.github.io/main/catalog/progress.json',{signal:AbortSignal.timeout(6000),cache:'no-store'});
   if(!r.ok)throw Error('progress_unavailable');
-  const p=await r.json(),n=p.verified.length,total=p.total;
-  return 'GENRepos — ход работы\n'+p.scope+'\n'+n+' / '+total+' редакторов с подтверждённым HTTP-доступом ('+Math.round(n/total*100)+'%)\n'+'█'.repeat(Math.round(n/total*10))+'░'.repeat(10-Math.round(n/total*10))+'\n\n'+p.tasks.map(t=>(t.state==='done'?'Готово: ':t.state==='blocked'?'Проблема: ':'Осталось: ')+t.ru).join('\n\n')+'\n\nОбновлено: '+p.updated+'\nЭто отчёт проверок, не трансляция внутренних действий ChatGPT.\n'+SITE+'/catalog/status/';
+  const p=await r.json();
+  if(p.mode!=='canonical-suite'||p.site!=='https://my-craft-suite-hub.vercel.app/'||!Array.isArray(p.tasks))throw Error('progress_schema');
+  return 'GENRepos — состояние GEN Suite\n'+p.scope+'\n\n'+p.tasks.map(t=>(t.state==='done'?'Проверено: ':t.state==='blocked'?'Проблема: ':'Не проверено: ')+t.ru).join('\n\n')+'\n\nОбновлено: '+p.updated+'\nHTTP-доступность не означает проверку всех функций. Это отчёт проверок, не трансляция внутренних действий ChatGPT.\nGEN Suite: '+p.site+'\n'+SITE+'/catalog/status/';
 }
 async function progressMenu(chat){
   const owner=await read(OWNER);if(owner?.chat!==chat)return send(chat,'Доступ только владельцу.',nav,'status');
@@ -269,7 +270,7 @@ async function handleUpdate(u){
     await write(CHAT_LINK,{url});return chatMenu(chat);
   }
   if(cmd==='/projects')return page(chat);
-  if(cmd==='/suite')return send(chat,'🧰 GEN Suite — 17 приложений / applications\nЕдиная рабочая среда: инженерия, графика, документы и медиа. / Integrated workspace for engineering, graphics, documents and media.',[[{text:'🧰 GEN Suite',url:'https://my-craft-suite-hub.vercel.app/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
+  if(cmd==='/suite')return send(chat,'🧰 GEN Suite — единое рабочее пространство / Integrated workspace\nЕдиная рабочая среда: инженерия, графика, документы и медиа. / Integrated workspace for engineering, graphics, documents and media.',[[{text:'🧰 GEN Suite',url:'https://my-craft-suite-hub.vercel.app/'},{text:'GitHub',url:'https://github.com/Genocide12/-GEN-Engineering-Suite'}]],'suite');
   if(cmd==='/updates'||cmd==='/digest')return digest(chat);
   if(cmd==='/stop'||cmd==='/status'){
     const owner=await read(OWNER);
