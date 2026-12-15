@@ -68,3 +68,7 @@ WoW 3.3.5: единая карточка ведёт на v2; прежний яр
 ### Telegram Mini App / Приложение в Telegram
 
 `/app` adds a persistent two-button keyboard (App and Menu), while `/start` also shows an inline Mini App launch button. The native Telegram command menu remains enabled. The Mini App opens the existing public portal, not a separate private service. / Команда `/app` добавляет постоянные кнопки «Приложение» и «Меню»; приложение открывает публичный каталог внутри Telegram.
+
+## Автоматические проверки / Automated checks
+
+`Catalogue integrity` validates generated HTML, duplicate repository IDs, links, icons, and the shared registry on every push and pull request. `Catalogue live audit` checks public GitHub inventory and production portal routes on both GitHub Pages and Vercel every six hours; it warns about new public repositories, never publishes private inventory, and does not change application sources. Add new entries to the registry and run `npm run catalog:generate` before committing.
