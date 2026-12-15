@@ -5,5 +5,9 @@
   "type": "module",
   "dependencies": {
     "@vercel/blob": "^2.3.0"
+  },
+  "scripts": {
+    "catalog:generate": "node scripts/catalog.mjs",
+    "catalog:check": "node scripts/catalog.mjs --check && node --check api/telegram.mjs"
   }
 }

@@ -1,4 +1,5 @@
 import { get, put, list, del } from '@vercel/blob';
+import { registry } from '../catalog/registry.mjs';
 import { identity } from './_lib/github-oidc.mjs';
 import { timingSafeEqual } from 'node:crypto';
 
@@ -6,11 +7,12 @@ const SITE='https://gen-projects.vercel.app';
 const PAGES='https://genocide12.github.io';
 const ACCOUNT='Genocide12';
 // Retired aliases stay reachable but are not separate projects.
-const retired=new Set(["wow-335-macros","filmotiv-media","genopoisk","genopoisk-media","lenia","lenia-aquarium","dev-skills","-gen-engineering-suite","gen-vpn"]);
+const retired=new Set([...Object.keys(registry.aliases),...registry.hiddenProjects].map(n=>n.toLowerCase()));
 const OWNER='telegram/owner.json', SNAPSHOT='telegram/public-repos.json', CHAT_LINK='telegram/chat-link.json', PROFILE='telegram/profile-v6.json';
 const commands=[{command:'progress',description:'Ход работы / Work progress'},{command:'test',description:'Проверить доставку / Test notifications'},{command:'resume',description:'Включить уведомления / Resume notifications'},{command:'app',description:'Открыть приложение / Open app'},{command:'menu',description:'Главное меню / Main menu'},{command:'chat',description:'Открыть ChatGPT / Open ChatGPT'},{command:'linkchat',description:'Привязать чат / Link your chat'},{command:'profile',description:'Обновить оформление / Refresh bot profile'},{command:'digest',description:'Ежедневная сводка / Daily digest'},{command:'start',description:'Главное меню / Main menu'},{command:'projects',description:'Все публичные проекты / All public projects'},{command:'suite',description:'GEN Tools'},{command:'updates',description:'Проверить обновления / Check updates'},{command:'status',description:'Статус подписки / Subscription status'},{command:'stop',description:'Отключить уведомления / Stop notifications'}];
-const fixed={'wow-335-macros-v2':PAGES+'/wow-335-macros-v2/','genopoisk':'https://genopoisk.vercel.app/','filmotiv':'https://filmotiv.vercel.app/','genocide12.github.io':SITE,'-GEN-Engineering-Suite':'https://my-craft-suite-hub.vercel.app/','norsu-site':'https://norsu-ii.vercel.app/','edelnera':'https://edelnera.vercel.app/'};
-const published=[{name:'Filmotiv / Genopoisk',site:SITE+'/launch/filmotiv/'}];
+const absolute=u=>u?.startsWith('/')?SITE+u:u;
+const fixed=Object.fromEntries(registry.entries.flatMap(e=>e.repos.map(r=>[r.name.toLowerCase(),absolute(e.site)])));
+fixed['genocide12.github.io']=SITE; fixed['-gen-engineering-suite']=registry.suite.url;
 const equal=(a,b)=>{if(typeof a!=='string'||typeof b!=='string'||!a||!b)return false;const x=Buffer.from(a),y=Buffer.from(b);return x.length===y.length&&timingSafeEqual(x,y)};
 const safeUrl=s=>{try{const u=new URL(s);return u.protocol==='https:'&&!u.username&&!u.password?u.href:null}catch{return null}};
 const githubUrl=n=>'https://github.com/'+ACCOUNT+'/'+encodeURIComponent(n);
@@ -52,7 +54,12 @@ function privateProjects(){
   if(!Array.isArray(rows))throw Error('private_inventory_format');
   return rows.filter(r=>typeof r.name==='string'&&!retired.has(r.name.toLowerCase())&&/^[A-Za-z0-9_.-]+$/.test(r.name)&&/^\d+$/.test(String(r.id))).map(r=>({id:String(r.id),name:r.name,pushed:r.pushed??null,site:safeUrl(r.site),private:true}));
 }
-const rowsFor=(items,mine=[])=>items.map(r=>({name:r.name,site:publicSite(r),code:githubUrl(r.name)})).concat(mine.map(r=>({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)})),published.filter(p=>!mine.some(r=>r.name.toLowerCase()==='filmotiv')));
+const rowsFor=(items,mine=[])=>{
+  const byName=new Map(items.map(r=>[r.name.toLowerCase(),r]));const used=new Set();const rows=[];
+  for(const entry of registry.entries){const matches=entry.repos.map(r=>byName.get(r.name.toLowerCase())).filter(Boolean);if(entry.repos.length&&!matches.length)continue;if(!entry.repos.length&&mine.some(r=>r.name.toLowerCase()===entry.id))continue;matches.forEach(r=>used.add(r.name.toLowerCase()));const code=entry.code&&matches.some(r=>githubUrl(r.name)===entry.code)?entry.code:null;rows.push({name:entry.name,site:absolute(entry.site)||null,code:code||(!entry.site&&matches.length?githubUrl(matches[0].name):null)});}
+  for(const r of items)if(!used.has(r.name.toLowerCase()))rows.push({name:r.name,site:publicSite(r),code:githubUrl(r.name)});
+  for(const r of mine)rows.push({name:(r.name.toLowerCase()==='filmotiv'?'Filmotiv / Genopoisk':r.name)+' 🔒',site:r.name.toLowerCase()==='filmotiv'?SITE+'/launch/filmotiv/':r.site,code:githubUrl(r.name)});return rows;
+};
 const snapshot=items=>Object.fromEntries(items.filter(x=>x.name.toLowerCase()!=='genocide12.github.io').map(x=>[String(x.id),{name:x.name,pushed:x.pushed_at,site:publicSite(x)}]).concat(privateProjects().map(x=>[x.id,{name:x.name,pushed:x.pushed,site:x.site,private:true}])));
 const appButton={text:'🚀 Приложение / App',web_app:{url:SITE+'/'}};
 const nav=[[appButton,{text:'🏠 Меню / Menu',callback_data:'menu'}],[{text:'🌐 GEN Projects',url:SITE},{text:'🔗 GitHub Pages',url:PAGES}],[{text:'📂 Все проекты / All projects',callback_data:'p:0'}],[{text:'🧰 GEN Suite',url:'https://my-craft-suite-hub.vercel.app/'},{text:'📊 Статистика / Stats',url:SITE+'/catalog/stats/'}],[{text:'🔔 Обновления / Updates',callback_data:'updates'},{text:'📈 Состояние / Health',url:SITE+'/catalog/status/'}],[{text:'💬 ChatGPT',callback_data:'chat'},{text:'📋 Ход работы / Progress',callback_data:'progress'}]];

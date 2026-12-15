@@ -1,5 +1,5 @@
 {
-  "version": 3,
+  "version": 4,
   "aliases": {
     "wow-335-macros": "wow-335-macros-v2",
     "filmotiv-media": "Filmotiv",
@@ -17,5 +17,11 @@
   "retiredSites": [
     "https://gen-vpn.vercel.app/",
     "https://gen-engineering-suite.vercel.app/"
-  ]
+  ],
+  "registry": "catalog/registry.mjs",
+  "groups": {
+    "project-management-system": [
+      "task-manager"
+    ]
+  }
 }
