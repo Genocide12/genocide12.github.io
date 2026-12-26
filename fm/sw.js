@@ -1,17 +1,17 @@
 // Static asset cache isolated to this application and registration scope.
 // Never cache navigation, API responses, or assets outside the site scope.
 const CACHE_PREFIX = 'filmotiv-v';
-const CACHE_NAME = CACHE_PREFIX + '212';
+const CACHE_NAME = CACHE_PREFIX + '213';
 const SCOPE = new URL(self.registration.scope);
 const STATIC_ASSETS = [
   'css/app.css?v=210',
   'css/cyber.css?v=206',
-  'js/api-origin.js',
-  'js/domain-migrate.js',
+  'js/api-origin.js?v=192',
+  'js/domain-migrate.js?v=193',
   'js/app.js?v=211',
-  'js/cyber.js',
-  'js/error-handler.js',
-  'js/adhd-os.js',
+  'js/cyber.js?v=205',
+  'js/error-handler.js?v=187',
+  'js/adhd-os.js?v=191',
   'i18n.js',
   'bridge.js',
   'manifest.json',
