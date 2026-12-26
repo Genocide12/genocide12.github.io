@@ -1,0 +1,94 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="referrer" content="no-referrer">
+  <meta name="theme-color" content="#0a0e19">
+  <title>Прямой видеоплеер</title>
+  <style>
+    *{box-sizing:border-box}
+    body{margin:0;background:#0a0e19;color:#f3f5fd;font:16px/1.5 system-ui,-apple-system,sans-serif}
+    main{max-width:980px;margin:auto;padding:max(20px,env(safe-area-inset-top)) 16px max(24px,env(safe-area-inset-bottom))}
+    header{display:flex;gap:14px;align-items:center;margin-bottom:18px}
+    h1{font-size:clamp(22px,4vw,32px);line-height:1.15;margin:0}
+    p{margin:8px 0;color:#b8c2d8}
+    a{color:#c3d5ff} .back{display:inline-flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid #35435c;border-radius:12px;text-decoration:none}
+    section{background:#121b2c;border:1px solid #2b3b56;border-radius:20px;padding:16px;margin-bottom:16px}
+    video{display:block;width:100%;aspect-ratio:16/9;max-height:70vh;background:#000;border-radius:14px}
+    .row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+    .field{flex:1;min-width:min(100%,260px)}
+    label{display:block;font-weight:650;margin-bottom:6px}
+    input{font:inherit;color:#f3f5fd;width:100%;background:#0b1220;border:1px solid #44536e;border-radius:12px;min-height:48px;padding:10px}
+    input[type=file]{padding:10px;cursor:pointer}
+    button{font:inherit;border:0;border-radius:12px;min-height:48px;padding:10px 18px;font-weight:700;cursor:pointer;background:#5579e6;color:#fff}
+    button.secondary{background:#25344e}
+    :focus-visible{outline:2px solid #9bb9ff;outline-offset:3px}
+    #status{min-height:3em;font-size:15px;margin-bottom:0}
+    #status[data-error="true"]{color:#ffb4b4}
+    .hint{font-size:13px;color:#aab8d2}
+    @media(max-width:520px){header{align-items:flex-start}section{padding:12px}.row button{width:100%}.back{font-size:14px}}
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <a class="back" href="index.html">← Каталог</a>
+      <div><h1>Прямой видеоплеер</h1><p>Видео идёт с устройства или разрешённого источника прямо в браузер.</p></div>
+    </header>
+    <section aria-label="Видеоплеер">
+      <video id="video" controls playsinline preload="metadata"></video>
+      <p id="status" role="status" aria-live="polite">Выберите видеофайл или введите прямую HTTPS-ссылку на доступный вам источник.</p>
+    </section>
+    <section aria-label="Источник видео">
+      <label for="file">Видео с устройства</label>
+      <input id="file" type="file" accept="video/*,.mp4,.webm,.mov">
+      <p class="hint">Файл остаётся на устройстве, он не загружается на сервер.</p>
+      <form id="urlForm" class="row">
+        <div class="field"><label for="url">Прямая HTTPS-ссылка на видео</label><input id="url" type="url" autocomplete="off" placeholder="https://…/video.mp4"></div>
+        <button type="submit">Открыть</button>
+      </form>
+      <p class="hint">Поддержка формата зависит от браузера (MP4/WebM; HLS — где поддерживается нативно). Используйте только файлы и потоки, на просмотр которых у вас есть разрешение. Защита и ограничения источника не обходятся.</p>
+      <button class="secondary" id="reset" type="button">Очистить</button>
+    </section>
+  </main>
+  <script>
+    (function(){
+      'use strict';
+      const video=document.getElementById('video');
+      const status=document.getElementById('status');
+      const file=document.getElementById('file');
+      const url=document.getElementById('url');
+      let objectUrl=null;
+      function say(message,error=false){status.textContent=message;status.dataset.error=String(error);}
+      function release(){
+        video.pause();video.removeAttribute('src');video.load();
+        if(objectUrl){URL.revokeObjectURL(objectUrl);objectUrl=null;}
+      }
+      function setSource(source){
+        video.src=source;video.load();
+        say('Проверяем формат и доступность видео…');
+      }
+      function openUrl(value){
+        let source;
+        try{source=new URL(value.trim());}catch(_){say('Введите корректную HTTPS-ссылку.',true);return false;}
+        if(source.protocol!=='https:'||source.username||source.password){say('Разрешены только HTTPS-ссылки без логина и пароля в URL.',true);return false;}
+        release();file.value='';setSource(source.href);return true;
+      }
+      file.addEventListener('change',()=>{
+        const chosen=file.files&&file.files[0];if(!chosen)return;
+        if(!chosen.type.startsWith('video/')&&!/\.(mp4|webm|mov|m4v|ogv)$/i.test(chosen.name)){say('Выберите видеофайл.',true);return;}
+        release();url.value='';objectUrl=URL.createObjectURL(chosen);setSource(objectUrl);
+      });
+      document.getElementById('urlForm').addEventListener('submit',event=>{event.preventDefault();openUrl(url.value);});
+      document.getElementById('reset').addEventListener('click',()=>{release();url.value='';file.value='';say('Выберите источник видео.');});
+      video.addEventListener('loadedmetadata',()=>say('Видео готово: нажмите воспроизведение.'));
+      video.addEventListener('error',()=>{
+        if(!video.getAttribute('src'))return;
+        say('Видео недоступно или формат не поддерживается этим браузером. Проверьте прямую ссылку, права доступа и формат.',true);
+      });
+      window.addEventListener('pagehide',release);
+    })();
+  </script>
+</body>
+</html>
