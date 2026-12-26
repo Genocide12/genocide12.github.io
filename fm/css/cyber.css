@@ -1317,3 +1317,12 @@ body.light-theme .adhd-toast { background: rgba(8, 12, 30, .96); border-color: r
   .pm-search .search-container.expanded .search-input { width: 100%; opacity: 1; padding-right: 38px; }
   .pm-search .search-container.expanded .search-clear { display: flex !important; }
 }
+
+/* Fit long film titles within their cards without changing the saved grid. */
+.film-grid .film-card { min-width:0; }
+.film-grid .film-title { overflow-wrap:anywhere; }
+@media (prefers-reduced-motion: reduce) {
+  .brand-fill, .cyber-hero, .cyber-hero-dot, .cyber-nav-item, .gp-aside {
+    animation:none; transition:none;
+  }
+}

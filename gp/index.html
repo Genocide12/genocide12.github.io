@@ -62,17 +62,37 @@
       color: #9aa0b4;
     }
     noscript a { color: #8ab4ff; }
+
+    /* Lightweight entry screen: no images, fonts or external libraries. */
+    body {
+      background: radial-gradient(ellipse at 50% 12%, #172440 0%, #04050d 65%);
+      padding: max(24px, env(safe-area-inset-top)) 18px max(24px, env(safe-area-inset-bottom));
+      min-height: 100dvh;
+    }
+    .wrap { max-width: 430px; padding: 28px 20px; border: 1px solid #283449;
+      border-radius: 24px; background: rgba(15, 21, 39, .92); box-shadow: 0 16px 48px #0006; }
+    .logo { font-size: clamp(24px, 7vw, 32px); margin-bottom: 20px; }
+    #status { color: #b7c3d6; min-height: 48px; }
+    #hosts { display: grid; gap: 10px; margin-top: 20px; }
+    #hosts a { display: flex; align-items: center; justify-content: center;
+      min-height: 48px; padding: 10px 12px; border: 1px solid #344561;
+      border-radius: 12px; background: #18243a; color: #e8f0ff; font-weight: 600; }
+    #hosts a:hover { background: #243856; text-decoration: none; }
+    #hosts a:focus-visible, #retry:focus-visible { outline: 2px solid #8ab4ff; outline-offset: 3px; }
+    .hint { margin-top: 14px; color: #9aa8be; font-size: 13px; line-height: 1.5; }
+    @media (prefers-reduced-motion: reduce) { .spinner { animation: none; } }
   </style>
 </head>
 <body>
   <div class="wrap">
     <div class="logo"><span class="film">🎬</span>Genopoisk</div>
-    <div class="spinner" id="spin"></div>
-    <div id="status">Подбираем доступный сервер…</div>
-    <div id="hosts" hidden>
-      <a href="https://genopoisk.duckdns.org/">genopoisk.duckdns.org</a><br>
-      <a href="https://genopoisk.vercel.app/">genopoisk.vercel.app</a>
+    <div class="spinner" id="spin" aria-hidden="true"></div>
+    <div id="status" role="status" aria-live="polite" aria-atomic="true">Подбираем доступный сервер…</div>
+    <div id="hosts">
+      <a href="https://genopoisk.duckdns.org/">Открыть основной сайт</a>
+      <a href="https://genopoisk.vercel.app/">Открыть через Vercel</a>
     </div>
+    <p class="hint">Можно открыть напрямую, не дожидаясь проверки. Каталог и аккаунт остаются на серверах приложения.</p>
     <button id="retry" type="button">Повторить</button>
     <noscript>
       <div>
@@ -186,7 +206,13 @@
     function run() {
       round = 0;
       bodyEl.classList.remove('err');
-      hostsEl.hidden = true;
+      // Direct links are usable immediately. Preserve the same validated
+      // destination path and Telegram launch hash as automatic navigation.
+      hostsEl.hidden = false;
+      Array.prototype.forEach.call(hostsEl.querySelectorAll('a'), function(link) {
+        var host = new URL(link.href).origin;
+        if (BROWSER_HOSTS.indexOf(host) !== -1) link.href = host + targetPath() + targetHash();
+      });
       say('Подбираем доступный сервер…');
       nextRound();
     }

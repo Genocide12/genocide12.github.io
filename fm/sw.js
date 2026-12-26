@@ -1,19 +1,14 @@
-// Filmotiv Service Worker v208 (v208: сессия браузера всегда на duckdns (exchange после OIDC на vercel), whoami-синхронизация входа, попап-вход вместо замены сайта, кнопка ТГ только у гостей, скелет-лоадер сетки для категорий/поиска, двойной прелоадер плеера убран, «Монтирую, монтирую, бл**ь»;
-// v207: вход через зарегистрированный Login Widget (OIDC, vercel), прелоадер ждёт карточки первого экрана, кнопка поиска вправо на мобайле, мгновенный прелоадер при закрытии плеера;
-// v206: вход одной вкладкой + мгновенный прелоадер + /help без админ-поста + документы на telegra.ph; v205: вход через официальный Telegram OAuth — страница подтверждения вместо бота; v204: прелоадер 1.2с + единый лоадер контента и плеера,
-// мобильный поиск-иконка; v203: фикс избранного для гостей; v202: прелоадер стартовой страницы в index.html;
-// v192: относительные пути — работает и под /fm/ на зеркале; резервный плеер удалён)
-// SIMPLIFIED — does NOT intercept navigation requests.
-// Only caches static assets (JS/CSS/images) for offline.
-// HTML pages go directly to network — no SW interference.
-
-const CACHE_NAME = 'filmotiv-v210';
+// Static asset cache isolated to this application and registration scope.
+// Never cache navigation, API responses, or assets outside the site scope.
+const CACHE_PREFIX = 'filmotiv-v';
+const CACHE_NAME = CACHE_PREFIX + '211';
+const SCOPE = new URL(self.registration.scope);
 const STATIC_ASSETS = [
-  'css/app.css',
-  'css/cyber.css',
+  'css/app.css?v=210',
+  'css/cyber.css?v=206',
   'js/api-origin.js',
   'js/domain-migrate.js',
-  'js/app.js',
+  'js/app.js?v=210',
   'js/cyber.js',
   'js/error-handler.js',
   'js/adhd-os.js',
@@ -31,75 +26,50 @@ const STATIC_ASSETS = [
   'fonts/oswald-latin.woff2'
 ];
 
-self.addEventListener('install', function(event) {
-  event.waitUntil(
-    caches.open(CACHE_NAME).then(function(cache) {
-      return cache.addAll(STATIC_ASSETS).catch(function() {});
-    })
-  );
+
+self.addEventListener('install', event => {
+  event.waitUntil(caches.open(CACHE_NAME).then(cache =>
+    Promise.all(STATIC_ASSETS.map(path => cache.add(new URL(path, SCOPE)).catch(() => {})))
+  ));
   self.skipWaiting();
 });
 
-self.addEventListener('activate', function(event) {
-  event.waitUntil(
-    caches.keys().then(function(names) {
-      return Promise.all(
-        names.filter(function(name) { return name !== CACHE_NAME; })
-             .map(function(name) { return caches.delete(name); })
-      );
-    }).then(function() {
-      return self.clients.claim();
-    })
-  );
+self.addEventListener('activate', event => {
+  // GitHub Pages shares its origin with other projects. Never delete their caches.
+  event.waitUntil(caches.keys().then(names => Promise.all(
+    names.filter(name => name.startsWith(CACHE_PREFIX) && name !== CACHE_NAME)
+      .map(name => caches.delete(name))
+  )).then(() => self.clients.claim()));
 });
 
-self.addEventListener('fetch', function(event) {
-  var req = event.request;
-  var url = new URL(req.url);
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== 'GET' || url.origin !== SCOPE.origin ||
+      !url.pathname.startsWith(SCOPE.pathname) ||
+      request.mode === 'navigate' || request.destination === 'document') return;
+  const relative = url.pathname.slice(SCOPE.pathname.length);
+  if (!/^(?:css|js|fonts|img|vendor)\//.test(relative) &&
+      !/^(?:i18n\.js|bridge\.js|manifest\.json|icon[\w-]*\.png|apple-touch-icon\.png|favicon\.ico)$/.test(relative)) return;
 
-  // ONLY handle GET
-  if (req.method !== 'GET') return;
-
-  // SKIP cross-origin
-  if (url.origin !== self.location.origin) return;
-
-  // SKIP API calls
-  if (url.pathname.startsWith('/api/')) return;
-
-  // SKIP ALL navigation requests (HTML pages) — let browser handle directly
-  // This prevents SW from breaking page loads when network is unstable
-  if (req.mode === 'navigate' || req.destination === 'document') return;
-
-  // SKIP player.html (endsWith — работает и на vercel-корне, и под /fm/ зеркала)
-  if (url.pathname.endsWith('/player.html')) return;
-
-  // ONLY cache static assets (JS/CSS/images/fonts)
-  // Cache-first with background update
-  event.respondWith(
-    caches.match(req).then(function(cached) {
-      if (cached) {
-        // Background update
-        fetch(req).then(function(res) {
-          if (res && res.ok) {
-            caches.open(CACHE_NAME).then(function(cache) {
-              cache.put(req, res.clone()).catch(function() {});
-            });
-          }
-        }).catch(function() {});
-        return cached;
+  // Versioned URLs are immutable within the cache generation. Unversioned
+  // assets still revalidate, so existing links continue to receive updates.
+  event.respondWith(caches.open(CACHE_NAME).then(async cache => {
+    const cached = await cache.match(request);
+    if (cached) {
+      if (!url.searchParams.has('v')) {
+        event.waitUntil(fetch(request).then(response => {
+          if (response.ok) return cache.put(request, response);
+        }).catch(() => {}));
       }
-      // Not in cache — fetch from network
-      return fetch(req).then(function(res) {
-        if (!res || !res.ok) return res;
-        var clone = res.clone();
-        caches.open(CACHE_NAME).then(function(cache) {
-          cache.put(req, clone).catch(function() {});
-        });
-        return res;
-      }).catch(function() {
-        // Return empty response for failed static asset
-        return new Response('', { status: 404 });
-      });
-    })
-  );
+      return cached;
+    }
+    try {
+      const response = await fetch(request);
+      if (response.ok) event.waitUntil(cache.put(request, response.clone()).catch(() => {}));
+      return response;
+    } catch (_) {
+      return new Response('', {status: 503, statusText: 'Offline'});
+    }
+  }));
 });

@@ -1042,3 +1042,20 @@ body.light-theme .grid-preloader {
     border-color: rgba(0,0,0,.08);
 }
 body.light-theme .glp-status { color: rgba(20,20,30,.6); }
+
+/* Responsive interaction standard: visible keyboard focus, less GPU work. */
+button:focus-visible, a:focus-visible, input:focus-visible, [role="button"]:focus-visible {
+  outline: 2px solid #a78bfa; outline-offset: 3px;
+}
+.film-card:focus-visible { z-index: 2; }
+@media (hover: none), (pointer: coarse) {
+  .orb, .glp-orb { animation:none; filter:blur(36px); }
+  .action-card.chaos-item { animation:none; }
+  .film-card:hover { transform:none; }
+}
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior:auto; }
+  .orb, .action-card, .film-card, .film-poster, .glp-orb, .glp-emblem, .glp-fill {
+    animation:none; transition:none;
+  }
+}

@@ -657,11 +657,11 @@
     // FilmotivLoader (орбы + эмблема F + надписи + прогресс), но НЕ на весь
     // экран, а ВНУТРИ блока карточек. Полноэкранный FilmotivLoader остаётся
     // только на входе/обновлении главной страницы и в плеере.
-    // Минимальное время показа 900мс — прелоадер виден даже при мгновенной
-    // загрузке из кеша (gridLoaderGate удерживает отрисовку карточек).
+    // Короткое окно 180мс предотвращает мерцание, но не задерживает
+    // результаты на почти секунду при загрузке из кеша.
     _gridLoaderAt: 0,
     _gridRot: null,
-    GRID_LOADER_MIN: 900,
+    GRID_LOADER_MIN: 180,
     GRID_PHRASES: ['Загружаем каталог…', 'Готовим постеры…', 'Почти готово…'],
 
     showGridLoader: function() {
@@ -788,7 +788,9 @@
       try { App.UI.hideGridLoader(); } catch (_) {}
       var SW = window.SW_CACHE_VERSION || '67';
       var isMobile = window.innerWidth <= 768;
-      var eagerCount = isMobile ? 6 : 12;
+      // Budget applies to the whole grid, not each infinite-scroll batch.
+      var eagerCount = isMobile ? 4 : 8;
+      var renderedCount = filmGrid.querySelectorAll('.film-card[data-film-id]').length;
 
       var frag = document.createDocumentFragment();
       var userLang = window.__filmotivLang || 'ru';
@@ -821,23 +823,28 @@
         // Fallback to /api/poster proxy if direct URL fails.
         var directPoster = film.posterUrlPreview || film.posterUrl || '';
         var proxyPoster = filmId ? '/api/poster?id=' + filmId + '&size=small&_v=' + SW : '';
+        if (proxyPoster && window.FilmotivAPIOrigin && location.hostname === 'genocide12.github.io') {
+          proxyPoster = window.FilmotivAPIOrigin.edgeUrl(proxyPoster);
+        }
         var poster = directPoster || proxyPoster;
-        var isAboveFold = index < eagerCount;
+        var position = renderedCount + frag.childElementCount;
+        var isAboveFold = position < eagerCount;
         var loadingAttr = isAboveFold ? 'eager' : 'lazy';
-        var fetchPriority = isAboveFold ? 'fetchpriority="high"' : '';
 
         var card = document.createElement('div');
         card.className = 'film-card';
-        if (index < 10) card.style.animationDelay = (index * 0.04) + 's';
+        card.setAttribute('role', 'button');
+        card.setAttribute('tabindex', '0');
+        card.setAttribute('aria-label', title);
+        if (position < 6) card.style.animationDelay = (position * 0.025) + 's';
 
         var img = document.createElement('img');
-        img.src = poster;
         img.alt = title;
         img.width = 200;
         img.height = 300;
         img.loading = loadingAttr;
         img.decoding = 'async';
-        if (fetchPriority) img.setAttribute('fetchpriority', 'high');
+        if (position < 2) img.setAttribute('fetchpriority', 'high');
         img.classList.add('film-poster');
         img.onload = function() { this.classList.add('loaded'); };
         img.onerror = function() {
@@ -853,6 +860,8 @@
             this.src = 'data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 200 300%22><rect fill=%22%232C2C2E%22 width=%22200%22 height=%22300%22/><text x=%22100%22 y=%22160%22 text-anchor=%22middle%22 fill=%22%2398989D%22 font-size=%2214%22>Нет постера</text></svg>';
           }
         };
+        // Set src only after loading priority and fallback handlers are ready.
+        img.src = poster;
         card.appendChild(img);
 
         var info = document.createElement('div');
@@ -876,6 +885,12 @@
         card.dataset.rating = (rating !== 'Н/Д') ? rating : '';
         card.dataset.poster = poster || '';
         card.onclick = function() { window.openPlayer(filmId, title, poster); };
+        card.addEventListener('keydown', function(event) {
+          if (event.key === 'Enter' || event.key === ' ') {
+            event.preventDefault();
+            if (!event.repeat) card.click();
+          }
+        });
         frag.appendChild(card);
       });
       filmGrid.appendChild(frag);
