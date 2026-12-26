@@ -309,6 +309,17 @@
     getTg: function() { return tg; },
     getTgInitData: function() { return tgInitData; },
 
+    isPagesMirror: function() { return window.location.hostname === 'genocide12.github.io'; },
+    loginUrl: function(guestId, popup) {
+      var mirror = App.AUTH.isPagesMirror();
+      var params = [];
+      if (String(guestId || '').indexOf('web_') === 0) params.push('guest_id=' + encodeURIComponent(guestId));
+      if (popup && !mirror) params.push('popup=1');
+      // GitHub Pages cannot serve OAuth or share same-origin session cookies.
+      // Open the normal application login there, never a relative /api URL.
+      return (mirror ? 'https://filmotiv.duckdns.org' : '') + '/api/auth/telegram/login' + (params.length ? '?' + params.join('&') : '');
+    },
+
     initTelegramWebApp: function() {
       tg = window.Telegram && window.Telegram.WebApp;
       if (!tg) return null;
@@ -371,7 +382,12 @@
         if (fixedText) fixedText.textContent = 'Войти через Telegram';
         var guestId = '';
         try { guestId = localStorage.getItem('filmotiv_user_id') || ''; } catch (_) {}
-        fixedBtn.href = '/api/auth/telegram/login' + (guestId.indexOf('web_') === 0 ? '?guest_id=' + encodeURIComponent(guestId) : '');
+        fixedBtn.href = App.AUTH.loginUrl(guestId, false);
+        if (App.AUTH.isPagesMirror()) {
+          if (fixedText) fixedText.textContent = 'Войти на основном сайте';
+          fixedBtn.onclick = null; // native target=_blank opens the real auth server
+          return;
+        }
         // v208 (владелец: «сейчас страница с авторизацией открывается вместо
         // сайта!»): вход открываем в МИНИ-ОКНЕ (попап 420×760), а не в текущей
         // вкладке — сайт остаётся открытым. После успеха попап сам закроется
@@ -392,7 +408,8 @@
     openLoginPopup: function() {
       var guestId = '';
       try { guestId = localStorage.getItem('filmotiv_user_id') || ''; } catch (_) {}
-      var url = '/api/auth/telegram/login' + (guestId.indexOf('web_') === 0 ? '?guest_id=' + encodeURIComponent(guestId) + '&popup=1' : '?popup=1');
+      var url = App.AUTH.loginUrl(guestId, true);
+      if (App.AUTH.isPagesMirror()) { window.location.href = url; return; }
       var standalone = false;
       try {
         standalone = (window.matchMedia && window.matchMedia('(display-mode: standalone)').matches) ||
@@ -1414,10 +1431,11 @@
           // v205 (владелец): вход через официальный Telegram OAuth — одна
           // кнопка «Принять» на странице Telegram, пользователь определяется
           // автоматически. guest_id переносит гостевую коллекцию.
-          var loginUrl = '/api/auth/telegram/login' + (guestId.indexOf('web_') === 0 ? '?guest_id=' + encodeURIComponent(guestId) : '');
+          var loginUrl = App.AUTH.loginUrl(guestId, false);
           // v209: target=_blank — даже без JS сайта клик не заменяет страницу
+          var loginLabel = App.AUTH.isPagesMirror() ? 'Войти на основном сайте' : 'Войти через Telegram';
           var loginHtml = 'Войдите через Telegram, чтобы видеть свою коллекцию ❤️<br>' +
-            '<a class="login-cta" href="' + loginUrl + '" target="_blank" rel="noopener">🔑 Войти через Telegram</a>' +
+            '<a class="login-cta" href="' + loginUrl + '" target="_blank" rel="noopener">🔑 ' + loginLabel + '</a>' +
             '<span class="login-hint">Telegram покажет экран подтверждения — просто нажмите «Принять».<br>Коллекция, история и премиум едины на сайте и в мини-аппе</span>';
           if (data.is_guest) {
             App.UI.showEmptyState(loginHtml, '🔑');
@@ -1781,7 +1799,7 @@
   if (gridForLogin) {
     gridForLogin.addEventListener('click', function(e) {
       var a = e.target && e.target.closest ? e.target.closest('a.login-cta') : null;
-      if (!a) return;
+      if (!a || App.AUTH.isPagesMirror()) return;
       e.preventDefault();
       App.AUTH.openLoginPopup();
     });
